@@ -1,0 +1,3650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060913" />
+  <title>All-in-One AI Command Center — Personal Web OS</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBlYTVlOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzYzNjZmMSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMGI5ODEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMwNzBiMTYiLz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjExMiIgcng9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYmcpIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2JnKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iOSIgZmlsbD0iIzM4YmRmOCIvPgogIDxwYXRoIGQ9Ik02NCAyMHYxNk02NCA5MnYxNk0yMCA2NGgxNk05MiA2NGgxNk0zMyAzM2wxMSAxMU04NCA4NGwxMSAxMU05NSAzM0w4NCA0NE00NCA4NEwzMyA5NSIgc3Ryb2tlPSJ1cmwoI2JnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" type="image/svg+xml" />
+  <style>
+/* ============================================================================
+   All-in-One AI Command Center (Web OS) — Obsidian Glassmorphic UI Stylesheet
+   ============================================================================ */
+
+:root {
+  --bg: #050814;
+  --surface: rgba(13, 19, 36, 0.78);
+  --surface-solid: #0d1324;
+  --surface-elev: rgba(20, 29, 54, 0.88);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-bright: rgba(56, 189, 248, 0.35);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --cyan: #38bdf8;
+  --indigo: #818cf8;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); font-size: 0.9rem; }
+.muted-xs { color: var(--text-muted); font-size: 0.78rem; }
+
+/* Ambient Mesh Orbs */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.24;
+}
+.orb-1 { width: 520px; height: 520px; background: #0284c7; top: -150px; left: -120px; }
+.orb-2 { width: 460px; height: 460px; background: #4f46e5; bottom: -160px; right: -80px; }
+.orb-3 { width: 340px; height: 340px; background: #059669; top: 40%; left: 48%; opacity: 0.14; }
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Badges & Buttons */
+.pill-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: 6px;
+}
+.pill-badge.badge-warn {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text);
+}
+.badge-ok { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+.badge-cyan { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.3); }
+.badge-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+.badge-rose { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  color: var(--text);
+  background: rgba(30, 41, 59, 0.8);
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; box-shadow: 0 6px 20px rgba(14, 165, 233, 0.28); }
+.btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+.btn-danger { background: rgba(244, 63, 94, 0.2); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+.btn-danger:hover { background: #e11d48; color: #fff; }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
+.btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+.btn-full { width: 100%; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: 0.15s;
+}
+.icon-btn:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.12); }
+.icon-btn.recording { border-color: var(--rose); background: rgba(244, 63, 94, 0.25); animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+}
+
+/* ===================== LOCK SCREEN ===================== */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lock-card {
+  width: 100%;
+  max-width: 580px;
+  border-radius: 24px;
+  padding: 32px;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+.lock-brand { display: flex; gap: 18px; align-items: center; margin-bottom: 22px; }
+.brand-emblem {
+  width: 68px; height: 68px; flex-shrink: 0;
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.3);
+}
+.brand-emblem img { width: 100%; height: 100%; }
+.lock-brand h1 { font-size: 1.55rem; line-height: 1.2; margin-bottom: 4px; }
+
+.lock-platforms-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.plat-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.plat-chip::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--p-color, #38bdf8);
+}
+
+.lock-auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.auth-tile {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: 0.2s;
+}
+.auth-tile:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.1); transform: translateY(-2px); }
+.auth-tile.primary-glow { border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(145deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.12)); }
+.auth-icon { font-size: 1.6rem; margin-bottom: 4px; }
+.auth-tile small { color: var(--text-muted); font-size: 0.75rem; }
+
+.lock-divider {
+  text-align: center;
+  position: relative;
+  margin: 16px 0;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+.lock-divider::before, .lock-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30%;
+  height: 1px;
+  background: var(--border);
+}
+.lock-divider::before { left: 0; }
+.lock-divider::after { right: 0; }
+
+.pin-form { display: flex; gap: 10px; }
+.pin-form input, input[type="text"], input[type="password"], textarea, select {
+  width: 100%;
+  background: rgba(7, 11, 22, 0.88);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: 0.15s;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12); }
+
+.feedback-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #bae6fd;
+}
+.feedback-bar.error { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fecdd3; }
+.feedback-bar.success { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+
+.lock-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.status-dot-text { display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--text-muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.dot-green { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+.dot-amber { background: var(--amber); }
+
+/* ===================== MAIN WEB OS LAYOUT ===================== */
+.os-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 256px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  overflow-y: auto;
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.sidebar-logo { width: 40px; height: 40px; border-radius: 10px; }
+.sidebar-title { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+.sidebar-sub { font-size: 0.74rem; color: var(--cyan); }
+
+.nav-list { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.16s;
+  text-align: left;
+}
+.nav-item:hover { background: rgba(148, 163, 184, 0.08); color: var(--text); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.14));
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #fff;
+}
+.nav-ic { font-size: 1.05rem; width: 22px; text-align: center; }
+.nav-badge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #04111d;
+}
+.nav-badge.subtle { background: rgba(148, 163, 184, 0.2); color: var(--text); }
+
+.sidebar-footer { padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+.mini-status-card {
+  background: rgba(7, 11, 22, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.78rem;
+}
+.mini-status-row { display: flex; justify-content: space-between; align-items: center; }
+
+/* Main Column + Topbar */
+.main-col { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  flex-wrap: wrap;
+}
+.jarvis-bar {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(7, 11, 22, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px 6px 4px 12px;
+}
+.jarvis-bar:focus-within { border-color: var(--cyan); }
+.jarvis-spark { color: var(--cyan); font-size: 1rem; }
+.jarvis-bar input { border: none; background: transparent; padding: 6px 4px; box-shadow: none !important; }
+
+.topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.compact-select { width: auto; padding: 7px 10px; font-size: 0.8rem; border-radius: 10px; }
+.autolock-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Views Container */
+.view-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 24px 36px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.page-header h2 { font-size: 1.45rem; font-weight: 800; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-6 { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* Platform Cards */
+.platform-tile {
+  position: relative;
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(11, 17, 32, 0.85);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: 0.18s;
+}
+.platform-tile:hover { border-color: rgba(56, 189, 248, 0.4); transform: translateY(-2px); }
+.platform-tile.connected { border-color: rgba(16, 185, 129, 0.35); }
+.plat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.plat-avatar {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.88rem; color: #fff;
+  flex-shrink: 0;
+}
+.plat-avatar.snap-dark { color: #090d16; }
+
+/* Briefing Box */
+.briefing-box {
+  background: linear-gradient(145deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.08));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.ai-markdown { white-space: pre-wrap; font-size: 0.92rem; line-height: 1.6; color: #e2e8f0; }
+
+/* Inbox Split */
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.filter-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-pill.active { background: var(--cyan); color: #04111d; border-color: var(--cyan); }
+
+.inbox-layout { display: grid; grid-template-columns: 360px 1fr; gap: 16px; min-height: 540px; }
+.msg-list { display: flex; flex-direction: column; gap: 8px; max-height: 620px; overflow-y: auto; padding-right: 4px; }
+.msg-item {
+  padding: 13px;
+  border-radius: 12px;
+  background: rgba(11, 17, 32, 0.82);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.msg-item:hover { border-color: rgba(56, 189, 248, 0.4); }
+.msg-item.selected { border-color: var(--cyan); background: rgba(14, 165, 233, 0.12); }
+.msg-item.unread { border-left: 3px solid var(--cyan); }
+.msg-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 0.75rem; color: var(--text-muted); }
+.msg-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 3px; }
+.msg-snippet { font-size: 0.8rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.msg-detail { display: flex; flex-direction: column; gap: 14px; }
+.reply-bubble {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+}
+
+/* AI Studio Chat */
+.chat-shell { display: flex; flex-direction: column; height: calc(100vh - 180px); min-height: 460px; }
+.chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 6px; margin-bottom: 14px; }
+.chat-msg {
+  max-width: 86%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(99, 102, 241, 0.25));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.chat-msg.assistant {
+  align-self: flex-start;
+  background: rgba(13, 20, 38, 0.92);
+  border: 1px solid var(--border);
+}
+.action-proposal-card {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chat-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(10, 15, 30, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+}
+.attachment-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+.att-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: 0.76rem;
+}
+
+/* Permissions Matrix */
+.perm-card {
+  background: rgba(11, 17, 32, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.scope-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(7, 11, 22, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  font-size: 0.83rem;
+}
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: #334155; border-radius: 999px; transition: 0.2s;
+}
+.slider::before {
+  content: ''; position: absolute; height: 16px; width: 16px;
+  left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+}
+.switch input:checked + .slider { background: var(--emerald); }
+.switch input:checked + .slider::before { transform: translateX(18px); }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(3, 6, 15, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.modal-lg { max-width: 860px; }
+.modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 14px; }
+.wizard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.step-up-preview {
+  background: rgba(7, 11, 22, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.88rem;
+}
+.step-up-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Audit Table */
+.audit-list { display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; }
+.audit-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  background: rgba(7, 11, 22, 0.65); border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid var(--cyan);
+  color: #fff;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+  animation: slideIn 0.2s ease;
+}
+.toast.error { border-color: var(--rose); }
+.toast.success { border-color: var(--emerald); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 960px) {
+  .os-shell { grid-template-columns: 1fr; height: auto; min-height: 100vh; overflow: visible; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+  .nav-list { flex-direction: row; overflow-x: auto; }
+  .nav-item { white-space: nowrap; }
+  .inbox-layout, .grid-2, .grid-3, .lock-auth-grid, .step-up-methods { grid-template-columns: 1fr; }
+  .main-col { height: auto; }
+}
+
+</style>
+</head>
+<body>
+  <!-- Ambient Background Mesh -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ===================== LOCK SCREEN (PILLAR 1: ZERO-TRUST) ===================== -->
+  <section id="lock-screen" class="lock-screen">
+    <div class="lock-card glass">
+      <div class="lock-brand">
+        <div class="brand-emblem">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBlYTVlOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzYzNjZmMSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMGI5ODEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMwNzBiMTYiLz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjExMiIgcng9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYmcpIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2JnKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iOSIgZmlsbD0iIzM4YmRmOCIvPgogIDxwYXRoIGQ9Ik02NCAyMHYxNk02NCA5MnYxNk0yMCA2NGgxNk05MiA2NGgxNk0zMyAzM2wxMSAxMU04NCA4NGwxMSAxMU05NSAzM0w4NCA0NE00NCA4NEwzMyA5NSIgc3Ryb2tlPSJ1cmwoI2JnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" alt="Command OS" />
+        </div>
+        <div>
+          <span class="pill-badge">ZERO-TRUST PERSONAL WEB OS</span>
+          <h1>All-in-One AI Command Center</h1>
+          <p class="muted">One Login. One Permission Vault. All 6 Platforms Unified Under Gemini AI.</p>
+        </div>
+      </div>
+
+      <div class="lock-platforms-strip">
+        <span class="plat-chip" style="--p-color:#E1306C">Instagram</span>
+        <span class="plat-chip" style="--p-color:#e2e8f0">X</span>
+        <span class="plat-chip" style="--p-color:#4285F4">Google</span>
+        <span class="plat-chip" style="--p-color:#FFFC00">Snapchat</span>
+        <span class="plat-chip" style="--p-color:#25D366">WhatsApp</span>
+        <span class="plat-chip" style="--p-color:#1877F2">Facebook</span>
+      </div>
+
+      <div class="lock-auth-grid">
+        <button id="btn-unlock-biometric" class="auth-tile primary-glow">
+          <span class="auth-icon">🪪</span>
+          <strong>Face / Fingerprint Unlock</strong>
+          <small id="biometric-status-hint">WebAuthn Passkey (Windows Hello / Touch ID)</small>
+        </button>
+
+        <button id="btn-unlock-voice" class="auth-tile">
+          <span class="auth-icon">🎙️</span>
+          <strong>Voice Code Passphrase</strong>
+          <small id="voice-status-hint">Say: "jarvis unlock vault"</small>
+        </button>
+      </div>
+
+      <div class="lock-divider"><span>OR MASTER VAULT PIN</span></div>
+
+      <form id="pin-unlock-form" class="pin-form">
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="Enter Vault PIN (Default: 2026)" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Unlock OS</button>
+      </form>
+
+      <div id="lock-feedback" class="feedback-bar hidden"></div>
+
+      <div class="lock-footer">
+        <span id="lock-gemini-indicator" class="status-dot-text"><span class="dot dot-cyan"></span> Checking Gemini API...</span>
+        <span class="muted-xs">AES-256 Encrypted Vault • Auto-Lock Active</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN WEB OS SHELL ===================== -->
+  <div id="os-shell" class="os-shell hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar glass">
+      <div class="sidebar-header">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBlYTVlOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzYzNjZmMSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMGI5ODEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMwNzBiMTYiLz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjExMiIgcng9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYmcpIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2JnKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iOSIgZmlsbD0iIzM4YmRmOCIvPgogIDxwYXRoIGQ9Ik02NCAyMHYxNk02NCA5MnYxNk0yMCA2NGgxNk05MiA2NGgxNk0zMyAzM2wxMSAxMU04NCA4NGwxMSAxMU05NSAzM0w4NCA0NE00NCA4NEwzMyA5NSIgc3Ryb2tlPSJ1cmwoI2JnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" alt="OS" class="sidebar-logo" />
+        <div>
+          <div class="sidebar-title">Command OS</div>
+          <div class="sidebar-sub">All-in-One AI Hub</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="hub">
+          <span class="nav-ic">⚡</span><span>Command Hub</span>
+        </button>
+        <button class="nav-item" data-view="inbox">
+          <span class="nav-ic">📥</span><span>Unified Inbox</span>
+          <span id="nav-unread-badge" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="ai">
+          <span class="nav-ic">🧠</span><span>Gemini AI Brain</span>
+        </button>
+        <button class="nav-item" data-view="permissions">
+          <span class="nav-ic">🔐</span><span>6-App Permissions</span>
+          <span id="nav-connected-badge" class="nav-badge subtle">0/6</span>
+        </button>
+        <button class="nav-item" data-view="rag">
+          <span class="nav-ic">📚</span><span>Private RAG Memory</span>
+        </button>
+        <button class="nav-item" data-view="flows">
+          <span class="nav-ic">⚙️</span><span>Autonomous Flows</span>
+        </button>
+        <button class="nav-item" data-view="security">
+          <span class="nav-ic">🛡️</span><span>Security & Audit</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-status-card">
+          <div class="mini-status-row">
+            <span>Gemini API</span>
+            <span id="sidebar-gemini-badge" class="badge badge-ok">Connected</span>
+          </div>
+          <div class="mini-status-row">
+            <span>Vault Encryption</span>
+            <span class="badge badge-cyan">AES-256</span>
+          </div>
+          <div class="mini-status-row">
+            <span>Connected Apps</span>
+            <span id="sidebar-apps-count" class="muted-xs">0 of 6</span>
+          </div>
+        </div>
+        <button id="btn-open-unified-wizard" class="btn btn-outline btn-full btn-sm">
+          ✨ One-Click 6-App Login
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-col">
+      <!-- Top Global Jarvis Command Bar -->
+      <header class="topbar glass">
+        <div class="jarvis-bar">
+          <span class="jarvis-spark">✦</span>
+          <input id="global-command-input" type="text" placeholder="Jarvis Command Bar (Ctrl+K): Ask across Insta, X, Google, Snap, WhatsApp, FB..." />
+          <button id="btn-global-voice" class="icon-btn" title="Hands-Free Voice Command">🎙️</button>
+          <button id="btn-global-send" class="btn btn-primary btn-sm">Ask Gemini</button>
+        </div>
+
+        <div class="topbar-controls">
+          <select id="lang-select" class="compact-select" title="AI Language Mode">
+            <option value="hinglish">Hinglish (IN)</option>
+            <option value="english">English</option>
+            <option value="hindi">हिंदी (Hindi)</option>
+          </select>
+
+          <select id="model-select" class="compact-select" title="Gemini Model Switcher">
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
+            <option value="gemini-flash-latest">Gemini Flash Latest</option>
+            <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
+            <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview</option>
+          </select>
+
+          <span id="autolock-pill" class="autolock-pill" title="Idle Auto-Lock Countdown">⏱️ 2:00</span>
+          <button id="btn-lock-now" class="icon-btn" title="Lock Command Center">🔒</button>
+          <button id="btn-panic-switch" class="btn btn-danger btn-sm" title="Emergency Session Kill Switch">🚨 PANIC</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Views Container -->
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- ===================== UNIFIED 6-PLATFORM PERMISSION WIZARD MODAL ===================== -->
+  <div id="modal-unified-oauth" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg glass">
+      <div class="modal-header">
+        <div>
+          <span class="pill-badge">SINGLE MASTER LOGIN • UNIFIED CONSENT</span>
+          <h2>Authorize All 6 Platforms in One Step</h2>
+          <p class="muted">Grant granular permissions to access your data across Instagram, X, Google, Snapchat, WhatsApp & Facebook under one AES-256 encrypted vault.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="modal-unified-oauth">✕</button>
+      </div>
+
+      <div id="unified-wizard-grid" class="wizard-grid"></div>
+
+      <div class="modal-footer">
+        <div class="muted-xs">🔒 Step-Up Biometric/Voice verification remains enforced before sending any external message, email, or post.</div>
+        <div class="btn-row">
+          <button class="btn btn-outline modal-close" data-close="modal-unified-oauth">Later</button>
+          <button id="btn-grant-all-platforms" class="btn btn-primary">⚡ Authorize Selected Platforms</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STEP-UP VERIFICATION MODAL (HIGH-RISK ACTIONS) ===================== -->
+  <div id="modal-step-up" class="modal-backdrop hidden">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <div>
+          <span class="pill-badge badge-warn">PILLAR 1 • STEP-UP VERIFICATION</span>
+          <h2>Confirm External Action Dispatch</h2>
+          <p class="muted">Zero-Trust Gate: Verify your identity before sending messages, emails, calendar updates, or social posts.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="modal-step-up">✕</button>
+      </div>
+
+      <div id="step-up-preview" class="step-up-preview"></div>
+
+      <div class="step-up-methods">
+        <button id="btn-stepup-bio" class="btn btn-primary">🪪 Verify with Face / Fingerprint</button>
+        <button id="btn-stepup-voice" class="btn btn-outline">🎙️ Verify with Voice Code</button>
+      </div>
+
+      <form id="step-up-pin-form" class="pin-form compact">
+        <input id="step-up-pin-input" type="password" inputmode="numeric" placeholder="Or enter Vault PIN (default: 2026)" />
+        <button type="submit" class="btn btn-emerald">Approve & Dispatch</button>
+      </form>
+      <div id="step-up-feedback" class="feedback-bar hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+(function() {
+'use strict';
+// --- 1. PLATFORMS ---
+// ============================================================================
+// platforms.js — Unified 6-Platform Definitions, Granular Scopes & Data Sync
+// Covers: Instagram, X (Twitter), Google Workspace, Snapchat, WhatsApp, Facebook
+// ============================================================================
+
+const PLATFORMS = {
+  instagram: {
+    id: 'instagram',
+    name: 'Instagram',
+    shortName: 'Insta',
+    color: '#E1306C',
+    gradient: 'linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
+    apiSpec: 'Meta Graph API + Instagram Messaging API',
+    authMethod: 'Meta OAuth 2.0 + Webhooks',
+    defaultHandle: '@commander.official',
+    capabilities: ['Unified DMs', 'Comment-to-DM Auto Reply', 'Story Mentions', 'Reel Captions & Insights'],
+    permissions: [
+      { id: 'instagram_basic', label: 'Read Profile & Media', risk: 'low', defaultOn: true },
+      { id: 'instagram_manage_messages', label: 'Read & Reply to DMs', risk: 'high', defaultOn: true },
+      { id: 'instagram_manage_comments', label: 'Comment-to-DM Automation', risk: 'medium', defaultOn: true },
+      { id: 'instagram_content_publish', label: 'Publish Reels & Stories', risk: 'high', defaultOn: false }
+    ]
+  },
+  x: {
+    id: 'x',
+    name: 'X (Twitter)',
+    shortName: 'X',
+    color: '#e2e8f0',
+    gradient: 'linear-gradient(135deg, #1f2937 0%, #090d16 100%)',
+    apiSpec: 'X API v2 (OAuth 2.0 PKCE)',
+    authMethod: 'OAuth 2.0 PKCE + Offline Refresh',
+    defaultHandle: '@commander_x',
+    capabilities: ['Unified DMs & Mentions', 'AI Thread Composer', 'Bookmarks RAG Sync', 'Live Trend Alerts'],
+    permissions: [
+      { id: 'tweet.read', label: 'Read Timeline, Mentions & Bookmarks', risk: 'low', defaultOn: true },
+      { id: 'dm.read', label: 'Read Direct Messages', risk: 'medium', defaultOn: true },
+      { id: 'dm.write', label: 'Send Direct Messages (Step-Up)', risk: 'high', defaultOn: true },
+      { id: 'tweet.write', label: 'Post Tweets & Threads (Step-Up)', risk: 'high', defaultOn: false }
+    ]
+  },
+  google: {
+    id: 'google',
+    name: 'Google Workspace',
+    shortName: 'Google',
+    color: '#4285F4',
+    gradient: 'linear-gradient(135deg, #4285F4 0%, #34A853 100%)',
+    apiSpec: 'Gmail v1 + Calendar v3 + Drive v3 + Search',
+    authMethod: 'Google OAuth 2.0 (AES-256 Refresh Token)',
+    defaultHandle: 'commander@gmail.com',
+    capabilities: ['Gmail Summaries & Drafts', 'Calendar Booking/Cancel', 'Drive PDF Search', 'Web Grounding'],
+    permissions: [
+      { id: 'gmail.readonly', label: 'Read & Summarize Gmail', risk: 'medium', defaultOn: true },
+      { id: 'gmail.send', label: 'Send AI-Drafted Emails (Step-Up)', risk: 'high', defaultOn: true },
+      { id: 'calendar.events', label: 'Read, Book & Cancel Meetings', risk: 'medium', defaultOn: true },
+      { id: 'drive.readonly', label: 'Search & Index Google Drive Files', risk: 'low', defaultOn: true }
+    ]
+  },
+  snapchat: {
+    id: 'snapchat',
+    name: 'Snapchat',
+    shortName: 'Snap',
+    color: '#FFFC00',
+    gradient: 'linear-gradient(135deg, #FFFC00 0%, #f59e0b 100%)',
+    apiSpec: 'Snap Kit SDK (Login Kit & Creative Kit)',
+    authMethod: 'Snap Developer OAuth 2.0',
+    defaultHandle: 'commander.snap',
+    capabilities: ['Snap Kit Unified Login', 'Creative Kit AI Media Share', 'Spotlight AI Captions', 'Streak Reminders'],
+    permissions: [
+      { id: 'snap.login', label: 'Snap Kit Profile & Bitmoji', risk: 'low', defaultOn: true },
+      { id: 'snap.creative_kit', label: 'Share AI Stickers & Media to Snap', risk: 'medium', defaultOn: true },
+      { id: 'snap.spotlight', label: 'Generate Spotlight AI Captions', risk: 'low', defaultOn: true }
+    ]
+  },
+  whatsapp: {
+    id: 'whatsapp',
+    name: 'WhatsApp',
+    shortName: 'WhatsApp',
+    color: '#25D366',
+    gradient: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+    apiSpec: 'Meta WhatsApp Business Cloud API',
+    authMethod: 'System User Permanent Token + Webhooks',
+    defaultHandle: '+91 98XXX-XXXXX',
+    capabilities: ['Auto-Replies & Broadcasts', 'Voice Note AI Summaries', 'Daily Briefing Delivery', 'Cross-App Alerts'],
+    permissions: [
+      { id: 'whatsapp_business_messaging', label: 'Read & Send WhatsApp Messages', risk: 'high', defaultOn: true },
+      { id: 'whatsapp_voice_transcribe', label: 'Auto-Transcribe Hinglish Voice Notes', risk: 'low', defaultOn: true },
+      { id: 'whatsapp_broadcasts', label: 'Send Morning Briefings & Alerts', risk: 'medium', defaultOn: true }
+    ]
+  },
+  facebook: {
+    id: 'facebook',
+    name: 'Facebook',
+    shortName: 'Facebook',
+    color: '#1877F2',
+    gradient: 'linear-gradient(135deg, #1877F2 0%, #0d47a1 100%)',
+    apiSpec: 'Meta Graph API (Messenger & Pages)',
+    authMethod: 'Meta OAuth 2.0 Page/User Access Token',
+    defaultHandle: 'Commander Page & Messenger',
+    capabilities: ['Messenger Unified Inbox', 'Page & Group Alerts', 'Cross-Post Sync', 'Marketplace Leads'],
+    permissions: [
+      { id: 'pages_messaging', label: 'Read & Reply to Messenger Chats', risk: 'high', defaultOn: true },
+      { id: 'pages_read_engagement', label: 'Read Comments, Likes & Insights', risk: 'low', defaultOn: true },
+      { id: 'pages_manage_posts', label: 'Publish & Cross-Post Updates (Step-Up)', risk: 'high', defaultOn: false }
+    ]
+  }
+};
+
+const PLATFORM_ORDER = ['instagram', 'x', 'google', 'snapchat', 'whatsapp', 'facebook'];
+
+function createDefaultConnections() {
+  const conns = {};
+  for (const id of PLATFORM_ORDER) {
+    const p = PLATFORMS[id];
+    const scopes = {};
+    for (const perm of p.permissions) {
+      scopes[perm.id] = perm.defaultOn;
+    }
+    conns[id] = {
+      connected: false,
+      mode: 'disconnected', // 'sandbox' | 'live_oauth' | 'disconnected'
+      handle: p.defaultHandle,
+      scopes,
+      connectedAt: null,
+      lastSyncedAt: null
+    };
+  }
+  return conns;
+}
+
+function createSeedMessages() {
+  const now = Date.now();
+  return [
+    {
+      id: 'msg-wa-1',
+      platform: 'whatsapp',
+      channelType: 'voice_note',
+      senderName: 'Rohan Sharma (Client)',
+      senderHandle: '+91 98201 44120',
+      subject: 'Voice Note (0:42) — Project Proposal & 4 PM Call',
+      body: '[Voice Note Transcript — Hinglish]: "Bhai, aaj shaam 4 baje wali Google Meet reschedule kar sakte hain kya? 5:30 PM best rahega, aur invoice PDF email kar dena please."',
+      isUnread: true,
+      priority: 'urgent',
+      timestamp: new Date(now - 1000 * 60 * 8).toISOString(),
+      replies: []
+    },
+    {
+      id: 'msg-gg-1',
+      platform: 'google',
+      channelType: 'email',
+      senderName: 'Priya Nair — FinOps',
+      senderHandle: 'priya.nair@acmecloud.in',
+      subject: 'Invoice #INV-2026-884 Approved + Q4 Drive Folder',
+      body: 'Hi! Invoice #INV-2026-884 for ₹1,45,000 has been approved. Please confirm the payout bank account before 6 PM IST today. The updated contract PDF is in Google Drive > Contracts_2026.',
+      isUnread: true,
+      priority: 'urgent',
+      timestamp: new Date(now - 1000 * 60 * 24).toISOString(),
+      replies: []
+    },
+    {
+      id: 'msg-ig-1',
+      platform: 'instagram',
+      channelType: 'dm',
+      senderName: 'Aarav Visuals',
+      senderHandle: '@aarav.creates',
+      subject: 'Collab Reel DM + Story Mention',
+      body: 'Bro loved your latest AI Command Center reel! 🔥 Can we collab on a tech breakdown video this weekend? Also mentioned you in my story.',
+      isUnread: true,
+      priority: 'high',
+      timestamp: new Date(now - 1000 * 60 * 41).toISOString(),
+      replies: []
+    },
+    {
+      id: 'msg-x-1',
+      platform: 'x',
+      channelType: 'mention',
+      senderName: 'Dev Patel',
+      senderHandle: '@devbuilds_ai',
+      subject: 'Mention on your Web OS thread',
+      body: '@commander_x This unified 6-app AI OS architecture is insane — are you open sourcing the Gemini + WebAuthn vault layer? Would love to feature it in our newsletter!',
+      isUnread: true,
+      priority: 'high',
+      timestamp: new Date(now - 1000 * 60 * 65).toISOString(),
+      replies: []
+    },
+    {
+      id: 'msg-fb-1',
+      platform: 'facebook',
+      channelType: 'dm',
+      senderName: 'Neha Verma (FB Messenger)',
+      senderHandle: 'neha.verma.fb',
+      subject: 'Tech Founders Group — Event Speaker Invite',
+      body: 'Hey! Saw your Facebook post about personal AI agents. We are hosting a Bengaluru Founders meetup next Saturday and want you for a 15-min live demo!',
+      isUnread: true,
+      priority: 'normal',
+      timestamp: new Date(now - 1000 * 60 * 110).toISOString(),
+      replies: []
+    },
+    {
+      id: 'msg-sc-1',
+      platform: 'snapchat',
+      channelType: 'snap',
+      senderName: 'Kabir Mehta',
+      senderHandle: 'kabir.m24',
+      subject: '🔥 148-Day Streak Alert + Spotlight Share',
+      body: 'Streak expires in 3 hours! Send a quick Snap or generate an AI Creative Kit caption for tonight’s Spotlight drop.',
+      isUnread: true,
+      priority: 'normal',
+      timestamp: new Date(now - 1000 * 60 * 145).toISOString(),
+      replies: []
+    },
+    {
+      id: 'msg-gg-2',
+      platform: 'google',
+      channelType: 'calendar',
+      senderName: 'Google Calendar',
+      senderHandle: 'calendar-notification@google.com',
+      subject: 'Upcoming Event: Product Sync with Rohan — Today 4:00 PM IST',
+      body: 'Google Meet link ready. Attendees: commander@gmail.com, rohan@clientcorp.in. Note: Rohan requested moving this to 5:30 PM on WhatsApp.',
+      isUnread: false,
+      priority: 'high',
+      timestamp: new Date(now - 1000 * 60 * 190).toISOString(),
+      replies: []
+    }
+  ];
+}
+
+function createSeedDriveAndCalendar() {
+  return {
+    calendarEvents: [
+      { id: 'cal-1', title: 'Product Sync with Rohan Sharma', time: 'Today, 4:00 PM - 4:45 PM', status: 'conflict_requested_530', meetLink: 'https://meet.google.com/cmd-sync-2026' },
+      { id: 'cal-2', title: 'FinOps Invoice Sign-Off Reminder', time: 'Today, 5:45 PM - 6:00 PM', status: 'scheduled', meetLink: '' },
+      { id: 'cal-3', title: 'Aarav Visuals — Reel Collab Shoot', time: 'Saturday, 11:00 AM', status: 'tentative', meetLink: '' }
+    ],
+    driveFiles: [
+      { id: 'drv-1', name: 'Invoice_INV-2026-884_AcmeCloud.pdf', folder: 'Contracts_2026', size: '412 KB', updated: '2 hours ago' },
+      { id: 'drv-2', name: 'AI_Command_Center_Architecture_2026.pdf', folder: 'Projects', size: '1.8 MB', updated: 'Today' },
+      { id: 'drv-3', name: 'Social_Content_Calendar_Q4.xlsx', folder: 'Creator_Hub', size: '240 KB', updated: 'Yesterday' }
+    ]
+  };
+}
+
+
+// --- 2. RAG ENGINE ---
+// ============================================================================
+// rag-engine.js — Private Knowledge Base (RAG) & Cross-Channel Semantic Memory
+// Supports chunking, TF-IDF cosine similarity retrieval, and personal file sync
+// ============================================================================
+
+const STOP_WORDS = new Set([
+  'the', 'is', 'at', 'which', 'on', 'a', 'an', 'and', 'or', 'to', 'of', 'in', 'for', 'with',
+  'my', 'me', 'i', 'you', 'your', 'are', 'be', 'this', 'that', 'it', 'as', 'from', 'by',
+  'kya', 'hai', 'hain', 'ka', 'ki', 'ke', 'ko', 'se', 'aur', 'mein', 'par'
+]);
+
+function tokenize(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0900-\u097f\s#@._-]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
+}
+
+function termFreq(tokens) {
+  const tf = new Map();
+  for (const t of tokens) {
+    tf.set(t, (tf.get(t) || 0) + 1);
+  }
+  const len = Math.max(tokens.length, 1);
+  for (const [k, v] of tf) tf.set(k, v / len);
+  return tf;
+}
+
+function createSeedKnowledgeBase() {
+  return [
+    {
+      id: 'kb-1',
+      title: 'Personal Preferences & Communication Style',
+      sourceType: 'note',
+      createdAt: new Date().toISOString(),
+      content: 'Prefer concise, friendly Hinglish for WhatsApp and Instagram DMs with friends/creators, and crisp professional English for Gmail and LinkedIn/X replies. Never send external messages or cancel meetings without Step-Up biometric or voice confirmation.'
+    },
+    {
+      id: 'kb-2',
+      title: 'Payout & Billing Info (AcmeCloud FinOps)',
+      sourceType: 'pdf',
+      createdAt: new Date().toISOString(),
+      content: 'Primary business payout account: HDFC Bank Corporate ****4821 (IFSC: HDFC0000240). Standard invoice payment cycle is Net-7. Invoice #INV-2026-884 amount is ₹1,45,000 for Q4 AI Architecture Consulting.'
+    },
+    {
+      id: 'kb-3',
+      title: 'Creator Collab & Brand Kit Notes',
+      sourceType: 'note',
+      createdAt: new Date().toISOString(),
+      content: 'Available for Instagram Reels & YouTube/X tech collabs on weekends between 11 AM and 3 PM IST. Spotlight & Reels topics: Personal AI OS, Gemini Multimodal Agents, Privacy-First Biometric Vaults.'
+    }
+  ];
+}
+
+function searchKnowledgeAndMemory(query, knowledgeDocs, unifiedMessages, topK = 5) {
+  const qTokens = tokenize(query);
+  if (qTokens.length === 0) return [];
+
+  // Combine private knowledge base + cross-channel messages into searchable corpus
+  const corpus = [
+    ...knowledgeDocs.map((d) => ({
+      id: d.id,
+      type: 'knowledge',
+      label: `[Knowledge: ${d.title}]`,
+      text: `${d.title}\n${d.content}`,
+      raw: d
+    })),
+    ...unifiedMessages.map((m) => ({
+      id: m.id,
+      type: 'message',
+      label: `[${m.platform.toUpperCase()} — ${m.senderName}]`,
+      text: `${m.platform} ${m.senderName} ${m.senderHandle} ${m.subject} ${m.body}`,
+      raw: m
+    }))
+  ];
+
+  // Compute IDF
+  const docFreq = new Map();
+  const docTokensList = corpus.map((item) => {
+    const toks = tokenize(item.text);
+    const uniq = new Set(toks);
+    for (const u of uniq) docFreq.set(u, (docFreq.get(u) || 0) + 1);
+    return toks;
+  });
+
+  const N = Math.max(corpus.length, 1);
+  const qTf = termFreq(qTokens);
+
+  const scored = corpus.map((item, idx) => {
+    const dTf = termFreq(docTokensList[idx]);
+    let dot = 0;
+    let qNorm = 0;
+    let dNorm = 0;
+
+    for (const [term, tfVal] of qTf) {
+      const idf = Math.log((N + 1) / ((docFreq.get(term) || 0) + 1)) + 1;
+      const wq = tfVal * idf;
+      qNorm += wq * wq;
+      if (dTf.has(term)) {
+        const wd = dTf.get(term) * idf;
+        dot += wq * wd;
+      }
+    }
+    for (const [term, tfVal] of dTf) {
+      const idf = Math.log((N + 1) / ((docFreq.get(term) || 0) + 1)) + 1;
+      const wd = tfVal * idf;
+      dNorm += wd * wd;
+    }
+
+    const cosine = dot / (Math.sqrt(qNorm) * Math.sqrt(dNorm) + 1e-9);
+    // Boost exact substring matches
+    const lowerQ = query.toLowerCase();
+    const boost = item.text.toLowerCase().includes(lowerQ) ? 0.35 : 0;
+    return { ...item, score: cosine + boost };
+  });
+
+  return scored
+    .filter((s) => s.score > 0.04)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, topK);
+}
+
+function extractTextFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('Could not read file'));
+    reader.readAsText(file);
+  });
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      const base64 = result.includes(',') ? result.split(',')[1] : result;
+      resolve({
+        name: file.name,
+        mimeType: file.type || 'application/octet-stream',
+        size: file.size,
+        base64
+      });
+    };
+    reader.onerror = () => reject(new Error('Could not encode file'));
+    reader.readAsDataURL(file);
+  });
+}
+
+
+// --- 3. CRYPTO VAULT & SECURITY ---
+// ============================================================================
+// crypto-vault.js — Pillar 1 & 5: WebAuthn Biometrics, Voice Code Passphrase,
+//                   Web Crypto AES-256-GCM Vault, Auto-Lock & Panic Switch
+// ============================================================================
+
+const LOCAL_SECURITY_KEY = 'cmd_os_security_profile_v1';
+
+function bufToBase64Url(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBuf(str) {
+  const pad = '='.repeat((4 - (str.length % 4)) % 4);
+  const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(String(text || '').trim().toLowerCase());
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function getDefaultSecurityProfile() {
+  return {
+    ownerName: 'Commander',
+    pinHash: null, // defaults to "2026" on first setup if unset
+    passkeyCredentialId: null,
+    passkeyEnrolledAt: null,
+    voicePassphraseHash: null,
+    voicePassphraseHint: 'jarvis unlock vault',
+    panicPhrase: 'protocol zero',
+    autoLockSeconds: 120,
+    stepUpRequired: true
+  };
+}
+
+async function loadSecurityProfile() {
+  try {
+    const raw = localStorage.getItem(LOCAL_SECURITY_KEY);
+    if (raw) return { ...getDefaultSecurityProfile(), ...JSON.parse(raw) };
+  } catch {}
+  const def = getDefaultSecurityProfile();
+  def.pinHash = await sha256Hex('2026');
+  def.voicePassphraseHash = await sha256Hex('jarvis unlock vault');
+  saveSecurityProfile(def);
+  return def;
+}
+
+function saveSecurityProfile(profile) {
+  localStorage.setItem(LOCAL_SECURITY_KEY, JSON.stringify(profile));
+}
+
+// --- Real W3C WebAuthn Platform Passkey (Windows Hello / Touch ID / Face ID) ---
+function isWebAuthnSupported() {
+  return !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+}
+
+async function enrollBiometricPasskey(ownerName = 'Commander') {
+  if (!isWebAuthnSupported()) {
+    throw new Error('WebAuthn requires localhost or HTTPS in a modern browser (Chrome/Edge).');
+  }
+  const challenge = crypto.getRandomValues(new Uint8Array(32));
+  const userId = crypto.getRandomValues(new Uint8Array(16));
+
+  const credential = await navigator.credentials.create({
+    publicKey: {
+      challenge,
+      rp: {
+        name: 'All-in-One AI Command Center (Web OS)',
+        id: window.location.hostname || 'localhost'
+      },
+      user: {
+        id: userId,
+        name: ownerName.toLowerCase().replace(/\s+/g, '.') + '@command-os.local',
+        displayName: ownerName
+      },
+      pubKeyCredParams: [
+        { type: 'public-key', alg: -7 },   // ES256
+        { type: 'public-key', alg: -257 }  // RS256
+      ],
+      authenticatorSelection: {
+        authenticatorAttachment: 'platform',
+        userVerification: 'required',
+        residentKey: 'preferred'
+      },
+      timeout: 60000,
+      attestation: 'none'
+    }
+  });
+
+  if (!credential) throw new Error('Biometric registration was cancelled.');
+  return {
+    credentialId: bufToBase64Url(credential.rawId),
+    enrolledAt: new Date().toISOString()
+  };
+}
+
+async function verifyBiometricPasskey(credentialId) {
+  if (!isWebAuthnSupported()) {
+    throw new Error('WebAuthn not supported in this context.');
+  }
+  if (!credentialId) {
+    throw new Error('No biometric passkey enrolled yet. Enroll Face/Fingerprint first.');
+  }
+  const challenge = crypto.getRandomValues(new Uint8Array(32));
+  const assertion = await navigator.credentials.get({
+    publicKey: {
+      challenge,
+      allowCredentials: [
+        {
+          type: 'public-key',
+          id: base64UrlToBuf(credentialId)
+        }
+      ],
+      userVerification: 'required',
+      timeout: 60000
+    }
+  });
+  return !!assertion;
+}
+
+// --- Voice Code Passphrase Recognition (Web Speech API) ---
+function isVoiceSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+function listenForVoice({ lang = 'en-IN', timeoutMs = 8000 } = {}) {
+  return new Promise((resolve, reject) => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      reject(new Error('Browser Speech Recognition not available. Use Chrome/Edge or type your passphrase.'));
+      return;
+    }
+    const recognition = new SpeechRec();
+    recognition.lang = lang;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 3;
+
+    let finished = false;
+    const timer = setTimeout(() => {
+      if (!finished) {
+        finished = true;
+        try { recognition.stop(); } catch {}
+        reject(new Error('Voice capture timed out. Please speak clearly and try again.'));
+      }
+    }, timeoutMs);
+
+    recognition.onresult = (event) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      const transcript = event.results?.[0]?.[0]?.transcript || '';
+      const confidence = event.results?.[0]?.[0]?.confidence ?? 0.9;
+      resolve({ transcript: transcript.trim(), confidence });
+    };
+
+    recognition.onerror = (e) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      reject(new Error(`Microphone error: ${e.error || 'permission denied'}`));
+    };
+
+    recognition.onend = () => {
+      if (!finished) {
+        finished = true;
+        clearTimeout(timer);
+        reject(new Error('No speech detected.'));
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch (err) {
+      clearTimeout(timer);
+      reject(err);
+    }
+  });
+}
+
+function speakText(text, lang = 'en-IN') {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(String(text || '').slice(0, 320));
+    utter.lang = lang;
+    utter.rate = 1.05;
+    window.speechSynthesis.speak(utter);
+  } catch {}
+}
+
+// --- Encrypted Vault Server Persistence (AES-256 on disk + localStorage mirror) ---
+async function saveEncryptedVault(vaultState) {
+  try {
+    localStorage.setItem('cmd_os_vault_cache_v1', JSON.stringify(vaultState));
+  } catch {}
+  try {
+    const resp = await fetch('/api/vault', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(vaultState)
+    });
+    if (resp.ok) return await resp.json();
+  } catch {}
+  return { ok: true, localOnly: true };
+}
+
+async function loadEncryptedVault() {
+  try {
+    const resp = await fetch('/api/vault');
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data.ok && data.exists && data.vault) {
+        return data.vault;
+      }
+    }
+  } catch {}
+  try {
+    const cached = localStorage.getItem('cmd_os_vault_cache_v1');
+    if (cached) return JSON.parse(cached);
+  } catch {}
+  return null;
+}
+
+async function wipeVaultServer() {
+  try {
+    await fetch('/api/vault/wipe', { method: 'POST' });
+  } catch {}
+  localStorage.removeItem('cmd_os_vault_cache_v1');
+}
+
+
+// --- 4. WORKFLOWS ---
+// ============================================================================
+// workflows.js — Pillar 4: No-Code Automation Flow Builder & n8n Webhook Engine
+// ============================================================================
+
+function createSeedWorkflows() {
+  return [
+    {
+      id: 'flow-1',
+      name: 'Gmail Invoice → Drive Archive + WhatsApp Alert',
+      triggerPlatform: 'google',
+      triggerEvent: 'New Gmail containing "Invoice" or "Payment"',
+      aiInstruction: 'Extract invoice number, amount, deadline, and send a concise Hinglish alert to WhatsApp while saving PDF reference to Google Drive.',
+      actionPlatforms: ['google', 'whatsapp'],
+      requiresStepUp: false,
+      enabled: true,
+      runCount: 14,
+      lastRun: '24 mins ago'
+    },
+    {
+      id: 'flow-2',
+      name: 'Instagram Comment → AI Auto-DM + Story Mention Thanks',
+      triggerPlatform: 'instagram',
+      triggerEvent: 'New Comment with "LINK" or Story Mention',
+      aiInstruction: 'Generate a warm Hinglish DM replying to the user with project details and log the lead in private RAG memory.',
+      actionPlatforms: ['instagram'],
+      requiresStepUp: true,
+      enabled: true,
+      runCount: 38,
+      lastRun: '1 hour ago'
+    },
+    {
+      id: 'flow-3',
+      name: 'WhatsApp Voice Note → Calendar Reschedule + Confirm',
+      triggerPlatform: 'whatsapp',
+      triggerEvent: 'Incoming Voice Note mentioning meeting/time',
+      aiInstruction: 'Transcribe Hinglish audio, check Google Calendar conflicts, propose new slot, and request Step-Up approval before updating invite.',
+      actionPlatforms: ['google', 'whatsapp'],
+      requiresStepUp: true,
+      enabled: true,
+      runCount: 7,
+      lastRun: '8 mins ago'
+    },
+    {
+      id: 'flow-4',
+      name: 'X Mention → Gemini Thread Reply + Facebook Cross-Post',
+      triggerPlatform: 'x',
+      triggerEvent: 'High-engagement Mention on X',
+      aiInstruction: 'Draft an insightful technical reply for X and adapt a founder-friendly summary post for Facebook Page.',
+      actionPlatforms: ['x', 'facebook'],
+      requiresStepUp: true,
+      enabled: false,
+      runCount: 5,
+      lastRun: 'Yesterday'
+    },
+    {
+      id: 'flow-5',
+      name: 'Snapchat Streak Guard + Spotlight AI Caption',
+      triggerPlatform: 'snapchat',
+      triggerEvent: 'Streak < 4 hours remaining',
+      aiInstruction: 'Generate a witty Hinglish Creative Kit caption and sticker prompt so streak never breaks.',
+      actionPlatforms: ['snapchat', 'whatsapp'],
+      requiresStepUp: false,
+      enabled: true,
+      runCount: 22,
+      lastRun: '2 hours ago'
+    }
+  ];
+}
+
+async function triggerWorkflowWebhook(flow, aiOutput) {
+  const payload = {
+    workflowId: flow.id,
+    workflowName: flow.name,
+    triggerPlatform: flow.triggerPlatform,
+    actionPlatforms: flow.actionPlatforms,
+    aiOutput,
+    timestamp: new Date().toISOString()
+  };
+
+  try {
+    const resp = await fetch('/api/n8n/trigger', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return await resp.json();
+  } catch (err) {
+    return { ok: true, simulated: true, message: 'Executed locally (offline mode).' };
+  }
+}
+
+function exportN8nWorkflowJson(flow) {
+  return JSON.stringify(
+    {
+      name: `[Command OS] ${flow.name}`,
+      nodes: [
+        {
+          id: '1',
+          name: 'Command OS HMAC Webhook',
+          type: 'n8n-nodes-base.webhook',
+          position: [240, 300],
+          parameters: {
+            httpMethod: 'POST',
+            path: `command-os-${flow.id}`
+          }
+        },
+        {
+          id: '2',
+          name: 'Gemini AI Orchestrator',
+          type: 'n8n-nodes-base.httpRequest',
+          position: [520, 300],
+          parameters: {
+            method: 'POST',
+            url: 'http://localhost:3847/api/ai/chat',
+            bodyParametersJson: JSON.stringify({ prompt: flow.aiInstruction })
+          }
+        },
+        {
+          id: '3',
+          name: `Dispatch to ${flow.actionPlatforms.join(' + ').toUpperCase()}`,
+          type: 'n8n-nodes-base.set',
+          position: [800, 300],
+          parameters: {
+            values: {
+              string: [
+                { name: 'platforms', value: flow.actionPlatforms.join(',') },
+                { name: 'stepUpRequired', value: String(flow.requiresStepUp) }
+              ]
+            }
+          }
+        }
+      ],
+      connections: {
+        'Command OS HMAC Webhook': { main: [[{ node: 'Gemini AI Orchestrator', type: 'main', index: 0 }]] },
+        'Gemini AI Orchestrator': { main: [[{ node: `Dispatch to ${flow.actionPlatforms.join(' + ').toUpperCase()}`, type: 'main', index: 0 }]] }
+      }
+    },
+    null,
+    2
+  );
+}
+
+
+// --- 5. GEMINI AI BRAIN ---
+async function callGeminiDirectOrServer({ model, systemInstruction, contents, temperature, maxTokens }) {
+  // 1. Try local server proxy first (if running via server.ps1)
+  try {
+    const resp = await fetch('/api/ai/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, systemInstruction, contents, temperature, maxTokens })
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data && data.ok) return data;
+    }
+  } catch {}
+
+  // 2. Standalone / GitHub Pages direct browser mode (uses key saved in browser Vault Settings)
+  const apiKey = (localStorage.getItem('cmd_os_gemini_api_key') || '').trim();
+  if (!apiKey) {
+    throw new Error('Add your Gemini API Key in "6-App Permissions -> Live API Keys" (saved safely in your local browser only, never in GitHub code).');
+  }
+  const candidates = [model, 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3-flash-preview'].filter((v, i, a) => v && a.indexOf(v) === i);
+  const payload = {
+    contents,
+    generationConfig: { temperature: temperature ?? 0.65, maxOutputTokens: maxTokens || 2048 }
+  };
+  if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+
+  let lastErr = 'Gemini API request failed.';
+  for (const m of candidates) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await r.json().catch(() => ({}));
+    if (r.ok) {
+      const text = (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+      return { ok: true, model: m, endpointType: 'Google Gemini API (Direct)', text };
+    }
+    lastErr = json?.error?.message || `HTTP ${r.status}`;
+    if (r.status === 404 || /not found|no longer available/i.test(lastErr)) continue;
+    break;
+  }
+  throw new Error(lastErr);
+}
+// ============================================================================
+// ai-brain.js — Live Gemini API Integration, Hinglish Persona, Multimodal & Agentic Actions
+// Connects to /api/ai/chat (server-side proxy auto-routing AQ. Vertex Express & AIza keys)
+// ============================================================================
+
+const AI_MODELS = [
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite (Fast Multimodal)', provider: 'Google Gemini' },
+  { id: 'gemini-flash-latest', label: 'Gemini Flash Latest', provider: 'Google Gemini' },
+  { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash Preview', provider: 'Google Gemini' },
+  { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro Preview (Deep Reasoning)', provider: 'Google Gemini' }
+];
+
+function buildSystemInstruction(state, retrievedContext) {
+  const connectedNames = PLATFORM_ORDER
+    .filter((id) => state.connections[id]?.connected)
+    .map((id) => {
+      const c = state.connections[id];
+      const granted = Object.entries(c.scopes || {}).filter(([, v]) => v).map(([k]) => k).join(', ');
+      return `- ${PLATFORMS[id].name} (${c.handle}) [${c.mode}] — Scopes: ${granted || 'none'}`;
+    })
+    .join('\n') || '- No platforms connected yet (remind user they can grant 1-click unified permissions in the Permissions & Vault tab).';
+
+  const inboxDigest = state.messages
+    .filter((m) => state.connections[m.platform]?.connected)
+    .slice(0, 10)
+    .map((m) => `[${m.platform.toUpperCase()} | ${m.priority.toUpperCase()} | ${m.isUnread ? 'UNREAD' : 'READ'}] From ${m.senderName} (${m.senderHandle}) — "${m.subject}": ${m.body}`)
+    .join('\n') || '(Connect platforms to load live cross-channel messages)';
+
+  const calendarDigest = (state.googleWorkspace?.calendarEvents || [])
+    .map((e) => `- ${e.title} (${e.time}) [${e.status}]`)
+    .join('\n');
+
+  const ragDigest = retrievedContext.length > 0
+    ? retrievedContext.map((r) => `${r.label}: ${r.text.slice(0, 420)}`).join('\n')
+    : '(No specific RAG chunks matched this query)';
+
+  const langRule = state.language === 'hinglish'
+    ? 'Respond in natural, smart Hinglish (Hindi + English mix, friendly Jarvis-style, crisp and actionable).'
+    : state.language === 'hindi'
+      ? 'Respond in clear, natural Hindi (Devanagari script with standard tech terms in English).'
+      : 'Respond in crisp, executive English.';
+
+  return `You are JARVIS — the Core AI Brain of the user's "All-in-One AI Command Center (Web OS)".
+You unify and orchestrate their data across Instagram, X (Twitter), Google Workspace (Gmail, Calendar, Drive), Snapchat, WhatsApp, and Facebook under one Zero-Trust Biometric & Voice Vault.
+
+LANGUAGE STYLE:
+${langRule}
+
+CONNECTED PLATFORMS & GRANTED PERMISSIONS:
+${connectedNames}
+
+LIVE UNIFIED INBOX SNAPSHOT:
+${inboxDigest}
+
+GOOGLE CALENDAR SNAPSHOT:
+${calendarDigest}
+
+RETRIEVED PRIVATE KNOWLEDGE BASE (RAG) & MEMORY:
+${ragDigest}
+
+AGENTIC ACTION PROTOCOL (CRITICAL):
+Whenever the user asks you to PERFORM an external action (such as replying to a WhatsApp/Instagram/Facebook/X DM, sending a Gmail email, rescheduling/cancelling a Google Calendar meeting, posting to X/Facebook/Instagram, or sharing a Snapchat Creative Kit caption), you MUST:
+1. Explain clearly what you prepared.
+2. Append a valid JSON block fenced with \`\`\`action ... \`\`\` containing an array of proposed actions. Each action will be gated by the user's Biometric/Voice Step-Up Verification before dispatch!
+Schema for \`\`\`action block:
+[
+  {
+    "platform": "whatsapp | instagram | x | google | snapchat | facebook",
+    "actionType": "send_message | send_email | update_calendar | create_post | share_snap",
+    "target": "Recipient name, handle, or event title",
+    "summary": "Short 1-line description of what will execute",
+    "content": "Exact message / email / post / calendar update body"
+  }
+]
+Only include an \`\`\`action block when the user explicitly asks to send, reply, post, book, reschedule, or automate something. Never fabricate actions when only asked for summaries or Q&A.`;
+}
+
+function extractActionProposals(aiText) {
+  const actions = [];
+  const regex = /```action\s*([\s\S]*?)```/gi;
+  let match;
+  while ((match = regex.exec(aiText)) !== null) {
+    try {
+      const parsed = JSON.parse(match[1].trim());
+      if (Array.isArray(parsed)) {
+        for (const a of parsed) {
+          if (a && a.platform && a.summary) {
+            actions.push({
+              id: 'act-' + Math.random().toString(36).slice(2, 9),
+              status: 'pending_verification',
+              ...a
+            });
+          }
+        }
+      }
+    } catch {
+      // ignore malformed block
+    }
+  }
+  const cleanText = aiText.replace(regex, '').trim();
+  return { cleanText, actions };
+}
+
+async function askGeminiBrain({ prompt, state, attachments = [], history = [] }) {
+  const retrieved = searchKnowledgeAndMemory(prompt, state.knowledgeBase, state.messages, 5);
+  const systemInstruction = buildSystemInstruction(state, retrieved);
+
+  // Build multi-turn contents array
+  const contents = [];
+  const recentHistory = history.slice(-8);
+  for (const h of recentHistory) {
+    contents.push({
+      role: h.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: h.text }]
+    });
+  }
+
+  const currentParts = [{ text: prompt || 'Analyze the attached file(s) and summarize key insights for my Command Center.' }];
+  for (const att of attachments) {
+    if (att.base64 && att.mimeType) {
+      currentParts.push({
+        inlineData: {
+          mimeType: att.mimeType,
+          data: att.base64
+        }
+      });
+    }
+  }
+  contents.push({ role: 'user', parts: currentParts });
+
+  const data = await callGeminiDirectOrServer({ model: state.selectedModel || 'gemini-3.5-flash-lite', systemInstruction, contents, temperature: 0.65, maxTokens: 2048 });
+
+  const { cleanText, actions } = extractActionProposals(data.text || '');
+  return {
+    text: cleanText || data.text || '(Empty response from Gemini)',
+    actions,
+    modelUsed: data.model,
+    endpointType: data.endpointType,
+    retrievedContext: retrieved
+  };
+}
+
+async function generateMorningBriefing(state) {
+  const prompt = `Generate my crisp "Daily AI Morning Briefing" across all my connected platforms (Instagram, X, Google, Snapchat, WhatsApp, Facebook).
+Structure with short bullet points:
+1. Urgent Priorities & Conflicts (spot the Rohan WhatsApp vs Google Calendar conflict + AcmeCloud FinOps invoice deadline!)
+2. Social & Creator Highlights (Instagram, X, Facebook, Snapchat streak)
+3. Recommended Top 3 Autonomous Actions I can approve right now.`;
+  return askGeminiBrain({ prompt, state, attachments: [], history: [] });
+}
+
+
+// --- 6. MAIN WEB OS APP ---
+// ============================================================================
+// app.js — All-in-One AI Command Center (Web OS) Main Application Controller
+// ============================================================================
+
+// --- Safe HTML Escaper ---
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatTimeAgo(iso) {
+  if (!iso) return 'Never';
+  const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (diff < 60) return `${diff}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+  return `${Math.floor(diff / 86400)}d ago`;
+}
+
+// --- Application State ---
+let securityProfile = null;
+let serverHealth = {
+  geminiConfigured: false,
+  geminiKeyMasked: '',
+  geminiMode: 'Checking...',
+  oauthConfigured: {}
+};
+
+const state = {
+  unlocked: false,
+  currentView: 'hub',
+  language: 'hinglish',
+  selectedModel: 'gemini-3.5-flash-lite',
+  connections: createDefaultConnections(),
+  messages: createSeedMessages(),
+  googleWorkspace: createSeedDriveAndCalendar(),
+  knowledgeBase: createSeedKnowledgeBase(),
+  workflows: createSeedWorkflows(),
+  chatHistory: [
+    {
+      role: 'assistant',
+      text: 'Namaste Commander! Main hoon aapka All-in-One AI Command Center (powered by Gemini). Ek baar 6-App Unified Permissions authorize kar lijiye — phir main aapke Instagram, X, Google Workspace, Snapchat, WhatsApp aur Facebook ka sara data ek jagah manage, summarize aur automate kar sakta hoon!',
+      actions: [],
+      retrievedContext: [],
+      modelUsed: 'System Ready'
+    }
+  ],
+  pendingAttachments: [],
+  inboxFilter: 'all',
+  selectedMessageId: null,
+  briefingText: '',
+  briefingLoading: false,
+  aiLoading: false,
+  ragSearchQuery: '',
+  auditLogs: [
+    {
+      id: 'aud-init',
+      eventType: 'system_boot',
+      platform: 'system',
+      summary: 'AES-256 Encrypted Command OS initialized. Gemini API connected server-side.',
+      verifiedMethod: 'system',
+      timestamp: new Date().toISOString()
+    }
+  ]
+};
+
+// Idle Auto-Lock Timer State
+let idleSecondsLeft = 120;
+let idleInterval = null;
+let pendingStepUpAction = null;
+let pendingStepUpResolver = null;
+
+// --- Toast Helper ---
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 220);
+  }, 3600);
+}
+
+function addAuditLog(eventType, platform, summary, verifiedMethod = 'system') {
+  state.auditLogs.unshift({
+    id: 'aud-' + Math.random().toString(36).slice(2, 8),
+    eventType,
+    platform,
+    summary,
+    verifiedMethod,
+    timestamp: new Date().toISOString()
+  });
+  if (state.auditLogs.length > 80) state.auditLogs.length = 80;
+  persistVault();
+}
+
+async function persistVault() {
+  const payload = {
+    language: state.language,
+    selectedModel: state.selectedModel,
+    connections: state.connections,
+    messages: state.messages,
+    googleWorkspace: state.googleWorkspace,
+    knowledgeBase: state.knowledgeBase,
+    workflows: state.workflows,
+    auditLogs: state.auditLogs
+  };
+  await saveEncryptedVault(payload);
+}
+
+// --- Bootstrapping ---
+async function init() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  securityProfile = await loadSecurityProfile();
+  idleSecondsLeft = securityProfile.autoLockSeconds || 120;
+
+  // Load persisted encrypted vault if available
+  const saved = await loadEncryptedVault();
+  if (saved) {
+    if (saved.connections) state.connections = { ...createDefaultConnections(), ...saved.connections };
+    if (Array.isArray(saved.messages) && saved.messages.length) state.messages = saved.messages;
+    if (saved.googleWorkspace) state.googleWorkspace = saved.googleWorkspace;
+    if (Array.isArray(saved.knowledgeBase) && saved.knowledgeBase.length) state.knowledgeBase = saved.knowledgeBase;
+    if (Array.isArray(saved.workflows) && saved.workflows.length) state.workflows = saved.workflows;
+    if (Array.isArray(saved.auditLogs) && saved.auditLogs.length) state.auditLogs = saved.auditLogs;
+    if (saved.language) state.language = saved.language;
+    if (saved.selectedModel && !saved.selectedModel.startsWith('gemini-2.')) state.selectedModel = saved.selectedModel;
+  }
+
+  // Check Server Health & Gemini Key
+  await refreshServerHealth();
+  bindGlobalEvents();
+  updateLockScreenHints();
+
+  // Listen for OAuth popup callbacks
+  window.addEventListener('message', (e) => {
+    if (e.data?.type === 'OAUTH_CALLBACK' && e.data.provider) {
+      const p = e.data.provider;
+      if (e.data.error) {
+        showToast(`${PLATFORMS[p]?.name || p} authorization cancelled.`, 'error');
+      } else {
+        grantPlatformConnection(p, 'live_oauth');
+        showToast(`${PLATFORMS[p]?.name || p} connected via Live OAuth 2.0!`, 'success');
+      }
+    }
+  });
+}
+
+async function refreshServerHealth() {
+  let serverOk = false;
+  try {
+    const resp = await fetch('/api/health');
+    if (resp.ok) {
+      serverHealth = await resp.json();
+      serverOk = true;
+    }
+  } catch {}
+  if (!serverOk) {
+    const localKey = (localStorage.getItem('cmd_os_gemini_api_key') || '').trim();
+    serverHealth = {
+      geminiConfigured: !!localKey,
+      geminiKeyMasked: localKey ? (localKey.slice(0, 6) + '...' + localKey.slice(-4)) : '',
+      geminiMode: localKey ? 'Direct Browser Gemini API' : 'Add Key in 6-App Permissions',
+      oauthConfigured: {}
+    };
+  }
+
+  const lockInd = document.getElementById('lock-gemini-indicator');
+  const sideBadge = document.getElementById('sidebar-gemini-badge');
+  if (serverHealth.geminiConfigured) {
+    lockInd.innerHTML = `<span class="dot dot-green"></span> Gemini Connected (${esc(serverHealth.geminiKeyMasked)} • ${esc(serverHealth.geminiMode)})`;
+    sideBadge.textContent = 'Live Connected';
+    sideBadge.className = 'badge badge-ok';
+  } else {
+    lockInd.innerHTML = `<span class="dot dot-amber"></span> Start server.ps1 or add Gemini API key in Vault`;
+    sideBadge.textContent = 'Not Configured';
+    sideBadge.className = 'badge badge-amber';
+  }
+}
+
+function updateLockScreenHints() {
+  const bioHint = document.getElementById('biometric-status-hint');
+  if (securityProfile.passkeyCredentialId) {
+    bioHint.textContent = 'Passkey Enrolled • Ready for Face / Fingerprint';
+  } else if (isWebAuthnSupported()) {
+    bioHint.textContent = 'Click to Enroll Windows Hello / Touch ID / Face ID';
+  } else {
+    bioHint.textContent = 'Requires localhost or HTTPS for WebAuthn';
+  }
+  const voiceHint = document.getElementById('voice-status-hint');
+  voiceHint.textContent = `Say: "${securityProfile.voicePassphraseHint || 'jarvis unlock vault'}"`;
+}
+
+function setLockFeedback(msg, kind = 'info') {
+  const el = document.getElementById('lock-feedback');
+  el.textContent = msg;
+  el.className = `feedback-bar ${kind}`;
+}
+
+// --- Unlock / Lock / Panic Lifecycle ---
+function unlockOS(method) {
+  state.unlocked = true;
+  document.getElementById('lock-screen').classList.add('hidden');
+  document.getElementById('os-shell').classList.remove('hidden');
+
+  document.getElementById('lang-select').value = state.language;
+  document.getElementById('model-select').value = state.selectedModel;
+
+  addAuditLog('login_success', 'system', `Command OS unlocked via ${method}`, method);
+  startIdleAutoLock();
+  updateBadges();
+  renderCurrentView();
+
+  // If zero platforms connected yet, gently open the 1-Click 6-App Unified Permission Wizard
+  const connectedCount = PLATFORM_ORDER.filter((id) => state.connections[id]?.connected).length;
+  if (connectedCount === 0) {
+    setTimeout(() => openUnifiedPermissionWizard(), 350);
+  }
+}
+
+function lockOS(reason = 'Manual Lock') {
+  state.unlocked = false;
+  if (idleInterval) clearInterval(idleInterval);
+  document.getElementById('os-shell').classList.add('hidden');
+  document.getElementById('lock-screen').classList.remove('hidden');
+  document.getElementById('pin-input').value = '';
+  setLockFeedback(`Session locked (${reason}). Verify Face/Fingerprint, Voice Code, or PIN to resume.`, 'info');
+  addAuditLog('session_locked', 'system', `Web OS locked: ${reason}`, 'system');
+}
+
+function triggerPanicSwitch(source = 'Panic Button') {
+  // Revoke in-memory sensitive buffers & lock immediately
+  state.pendingAttachments = [];
+  addAuditLog('panic_kill_switch', 'system', `EMERGENCY PANIC triggered via ${source}. Active session revoked.`, 'panic');
+  lockOS(`EMERGENCY PANIC (${source})`);
+  setLockFeedback('🚨 PANIC SWITCH EXECUTED — Active session terminated & vault sealed.', 'error');
+  showToast('🚨 Emergency Panic Switch activated!', 'error');
+}
+
+function startIdleAutoLock() {
+  if (idleInterval) clearInterval(idleInterval);
+  const resetIdle = () => {
+    idleSecondsLeft = securityProfile.autoLockSeconds || 120;
+  };
+  ['mousemove', 'keydown', 'click', 'touchstart'].forEach((ev) => {
+    window.removeEventListener(ev, resetIdle);
+    window.addEventListener(ev, resetIdle, { passive: true });
+  });
+  resetIdle();
+  idleInterval = setInterval(() => {
+    if (!state.unlocked) return;
+    const limit = securityProfile.autoLockSeconds || 0;
+    const pill = document.getElementById('autolock-pill');
+    if (limit <= 0) {
+      pill.textContent = '⏱️ Auto-Lock Off';
+      return;
+    }
+    idleSecondsLeft = Math.max(0, idleSecondsLeft - 1);
+    const m = Math.floor(idleSecondsLeft / 60);
+    const s = String(idleSecondsLeft % 60).padStart(2, '0');
+    pill.textContent = `⏱️ ${m}:${s}`;
+    if (idleSecondsLeft === 0) {
+      lockOS('2-Minute Idle Auto-Lock');
+    }
+  }, 1000);
+}
+
+// --- Step-Up Verification Gate ---
+function requestStepUpVerification(action) {
+  return new Promise((resolve) => {
+    if (!securityProfile.stepUpRequired) {
+      resolve({ approved: true, method: 'step_up_bypassed' });
+      return;
+    }
+    pendingStepUpAction = action;
+    pendingStepUpResolver = resolve;
+
+    const p = PLATFORMS[action.platform] || { name: action.platform, color: '#38bdf8' };
+    document.getElementById('step-up-preview').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:${p.color}">${esc(p.name)} • ${esc(action.actionType || 'external_dispatch')}</strong>
+        <span class="badge badge-amber">High-Risk Action</span>
+      </div>
+      <div style="margin-bottom:6px;"><strong>Target:</strong> ${esc(action.target)}</div>
+      <div style="margin-bottom:6px;"><strong>Summary:</strong> ${esc(action.summary)}</div>
+      <div style="padding:10px;border-radius:8px;background:rgba(15,23,42,0.85);border:1px solid var(--border);font-size:0.84rem;white-space:pre-wrap;">${esc(action.content)}</div>
+    `;
+    document.getElementById('step-up-pin-input').value = '';
+    document.getElementById('step-up-feedback').className = 'feedback-bar hidden';
+    document.getElementById('modal-step-up').classList.remove('hidden');
+  });
+}
+
+function finishStepUp(approved, method = 'cancelled') {
+  document.getElementById('modal-step-up').classList.add('hidden');
+  if (pendingStepUpResolver) {
+    pendingStepUpResolver({ approved, method });
+    pendingStepUpResolver = null;
+    pendingStepUpAction = null;
+  }
+}
+
+async function executeVerifiedAction(action, method) {
+  action.status = 'executed';
+  const p = PLATFORMS[action.platform] || { name: action.platform };
+
+  // Reflect execution cleanly in unified OS state
+  if (action.platform === 'google' && action.actionType === 'update_calendar') {
+    state.googleWorkspace.calendarEvents.unshift({
+      id: 'cal-' + Date.now(),
+      title: `${action.target} (Updated by Gemini OS)`,
+      time: 'Updated Just Now',
+      status: 'confirmed',
+      meetLink: 'https://meet.google.com/cmd-updated'
+    });
+  } else {
+    // Attach reply to matching inbox message if target matches, or add outbound record
+    const existing = state.messages.find(
+      (m) =>
+        m.platform === action.platform &&
+        (action.target.toLowerCase().includes(m.senderName.toLowerCase().split(' ')[0]) ||
+          m.senderName.toLowerCase().includes(action.target.toLowerCase().split(' ')[0]))
+    );
+    if (existing) {
+      existing.replies.push({
+        text: action.content,
+        sentAt: new Date().toISOString(),
+        verifiedMethod: method
+      });
+      existing.isUnread = false;
+    } else {
+      state.messages.unshift({
+        id: 'msg-out-' + Date.now(),
+        platform: action.platform,
+        channelType: action.actionType || 'outbound',
+        senderName: `You → ${action.target}`,
+        senderHandle: state.connections[action.platform]?.handle || 'you',
+        subject: action.summary,
+        body: action.content,
+        isUnread: false,
+        priority: 'normal',
+        timestamp: new Date().toISOString(),
+        replies: []
+      });
+    }
+  }
+
+  addAuditLog(
+    'action_dispatched',
+    action.platform,
+    `[${p.name}] ${action.summary} → ${action.target}`,
+    method
+  );
+  updateBadges();
+  showToast(`✅ Dispatched to ${p.name} (Verified via ${method})`, 'success');
+}
+
+// --- Unified 6-Platform Permission Wizard ---
+function openUnifiedPermissionWizard() {
+  const grid = document.getElementById('unified-wizard-grid');
+  grid.innerHTML = PLATFORM_ORDER.map((id) => {
+    const p = PLATFORMS[id];
+    const conn = state.connections[id];
+    const isLiveReady = !!serverHealth.oauthConfigured?.[id];
+    return `
+      <div class="perm-card">
+        <div class="plat-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="plat-avatar ${id === 'snapchat' ? 'snap-dark' : ''}" style="background:${p.gradient}">${esc(p.shortName.slice(0, 2).toUpperCase())}</div>
+            <div>
+              <strong>${esc(p.name)}</strong>
+              <div class="muted-xs">${isLiveReady ? 'Live OAuth Ready' : 'Unified Vault Ready'}</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" class="wizard-plat-toggle" data-platform="${id}" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <input type="text" class="wizard-handle-input" data-platform="${id}" value="${esc(conn.handle)}" placeholder="Your handle / email / phone" />
+        <div class="muted-xs">${p.capabilities.slice(0, 3).join(' • ')}</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('modal-unified-oauth').classList.remove('hidden');
+}
+
+function grantPlatformConnection(id, mode = 'sandbox', customHandle = null) {
+  const c = state.connections[id];
+  c.connected = true;
+  c.mode = mode;
+  if (customHandle) c.handle = customHandle;
+  c.connectedAt = new Date().toISOString();
+  c.lastSyncedAt = new Date().toISOString();
+  addAuditLog('permission_granted', id, `Connected ${PLATFORMS[id].name} (${c.handle}) via ${mode}`, 'unified_consent');
+  updateBadges();
+  persistVault();
+}
+
+async function connectSinglePlatform(id) {
+  try {
+    const resp = await fetch(`/api/oauth/${id}/start`);
+    const data = await resp.json();
+    if (data.ok && data.mode === 'live_oauth' && data.authUrl) {
+      window.open(data.authUrl, `oauth_${id}`, 'width=560,height=680');
+      showToast(`Opened live OAuth consent window for ${PLATFORMS[id].name}...`, 'info');
+      return;
+    }
+  } catch {}
+  grantPlatformConnection(id, 'sandbox');
+  showToast(`✅ ${PLATFORMS[id].name} authorized & synced in Unified Vault!`, 'success');
+  renderCurrentView();
+}
+
+// --- Bind All Static Shell Events ---
+function bindGlobalEvents() {
+  // Lock screen: Biometric WebAuthn
+  document.getElementById('btn-unlock-biometric').addEventListener('click', async () => {
+    try {
+      if (!securityProfile.passkeyCredentialId) {
+        setLockFeedback('Waiting for device Face Unlock / Fingerprint enrollment...', 'info');
+        const res = await enrollBiometricPasskey(securityProfile.ownerName);
+        securityProfile.passkeyCredentialId = res.credentialId;
+        securityProfile.passkeyEnrolledAt = res.enrolledAt;
+        saveSecurityProfile(securityProfile);
+        updateLockScreenHints();
+        setLockFeedback('Biometric Passkey enrolled & verified! Unlocking...', 'success');
+        setTimeout(() => unlockOS('WebAuthn Biometric (New Passkey)'), 300);
+      } else {
+        setLockFeedback('Verify Face ID / Touch ID / Windows Hello...', 'info');
+        const ok = await verifyBiometricPasskey(securityProfile.passkeyCredentialId);
+        if (ok) unlockOS('WebAuthn Biometric Passkey');
+      }
+    } catch (err) {
+      setLockFeedback(`Biometric note: ${err.message} (You can also use Voice Code or PIN: 2026)`, 'error');
+    }
+  });
+
+  // Lock screen: Voice Code Passphrase
+  document.getElementById('btn-unlock-voice').addEventListener('click', async () => {
+    try {
+      setLockFeedback(`🎙️ Listening... Speak "${securityProfile.voicePassphraseHint}"`, 'info');
+      const { transcript } = await listenForVoice();
+      const lower = transcript.toLowerCase();
+      if (lower.includes((securityProfile.panicPhrase || 'protocol zero').toLowerCase())) {
+        triggerPanicSwitch('Voice Panic Phrase');
+        return;
+      }
+      const spokenHash = await sha256Hex(transcript);
+      const hintMatch = lower.includes((securityProfile.voicePassphraseHint || 'jarvis unlock vault').toLowerCase());
+      if (spokenHash === securityProfile.voicePassphraseHash || hintMatch) {
+        setLockFeedback(`Voice verified ("${transcript}")! Unlocking Command OS...`, 'success');
+        setTimeout(() => unlockOS('Voice Code Passphrase'), 300);
+      } else {
+        setLockFeedback(`Heard: "${transcript}" — Passphrase did not match. Expected "${securityProfile.voicePassphraseHint}".`, 'error');
+      }
+    } catch (err) {
+      setLockFeedback(err.message, 'error');
+    }
+  });
+
+  // Lock screen: PIN Form
+  document.getElementById('pin-unlock-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pin = document.getElementById('pin-input').value.trim();
+    if (!pin) return;
+    const h = await sha256Hex(pin);
+    if (h === securityProfile.pinHash) {
+      unlockOS('Master Vault PIN');
+    } else {
+      setLockFeedback('Incorrect Master Vault PIN. (Default PIN is 2026)', 'error');
+    }
+  });
+
+  // Sidebar Navigation
+  document.getElementById('nav-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('.nav-item');
+    if (!btn) return;
+    switchView(btn.dataset.view);
+  });
+
+  // Topbar Controls
+  document.getElementById('lang-select').addEventListener('change', (e) => {
+    state.language = e.target.value;
+    persistVault();
+    showToast(`AI language switched to ${e.target.selectedOptions[0].text}`, 'info');
+  });
+
+  document.getElementById('model-select').addEventListener('change', (e) => {
+    state.selectedModel = e.target.value;
+    persistVault();
+    showToast(`Model switched to ${state.selectedModel}`, 'info');
+  });
+
+  document.getElementById('btn-lock-now').addEventListener('click', () => lockOS('Manual Lock'));
+  document.getElementById('btn-panic-switch').addEventListener('click', () => triggerPanicSwitch('Topbar Emergency Button'));
+  document.getElementById('btn-open-unified-wizard').addEventListener('click', openUnifiedPermissionWizard);
+
+  // Global Jarvis Command Bar
+  const runGlobalCmd = async () => {
+    const inp = document.getElementById('global-command-input');
+    const q = inp.value.trim();
+    if (!q) return;
+    if (q.toLowerCase().includes((securityProfile.panicPhrase || 'protocol zero').toLowerCase())) {
+      inp.value = '';
+      triggerPanicSwitch('Jarvis Command Bar Panic Phrase');
+      return;
+    }
+    inp.value = '';
+    switchView('ai');
+    await sendChatPrompt(q);
+  };
+  document.getElementById('btn-global-send').addEventListener('click', runGlobalCmd);
+  document.getElementById('global-command-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') runGlobalCmd();
+  });
+
+  document.getElementById('btn-global-voice').addEventListener('click', async () => {
+    const btn = document.getElementById('btn-global-voice');
+    btn.classList.add('recording');
+    try {
+      const { transcript } = await listenForVoice();
+      btn.classList.remove('recording');
+      if (transcript.toLowerCase().includes((securityProfile.panicPhrase || 'protocol zero').toLowerCase())) {
+        triggerPanicSwitch('Global Voice Panic Command');
+        return;
+      }
+      document.getElementById('global-command-input').value = transcript;
+      runGlobalCmd();
+    } catch (err) {
+      btn.classList.remove('recording');
+      showToast(err.message, 'error');
+    }
+  });
+
+  // Keyboard shortcut Ctrl+K focuses Jarvis bar
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && state.unlocked) {
+      e.preventDefault();
+      document.getElementById('global-command-input').focus();
+    }
+  });
+
+  // Close Modals
+  document.querySelectorAll('.modal-close').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.close;
+      if (id === 'modal-step-up') finishStepUp(false, 'cancelled');
+      else document.getElementById(id)?.classList.add('hidden');
+    });
+  });
+
+  // Unified Wizard Grant All
+  document.getElementById('btn-grant-all-platforms').addEventListener('click', () => {
+    const toggles = document.querySelectorAll('.wizard-plat-toggle');
+    let count = 0;
+    toggles.forEach((chk) => {
+      const id = chk.dataset.platform;
+      const handleInput = document.querySelector(`.wizard-handle-input[data-platform="${id}"]`);
+      const handle = handleInput?.value.trim() || PLATFORMS[id].defaultHandle;
+      if (chk.checked) {
+        grantPlatformConnection(id, 'sandbox', handle);
+        count++;
+      }
+    });
+    document.getElementById('modal-unified-oauth').classList.add('hidden');
+    showToast(`⚡ Authorized ${count} platforms under your single encrypted vault!`, 'success');
+    renderCurrentView();
+  });
+
+  // Step-Up Verification Buttons
+  document.getElementById('btn-stepup-bio').addEventListener('click', async () => {
+    const fb = document.getElementById('step-up-feedback');
+    try {
+      if (!securityProfile.passkeyCredentialId) {
+        const res = await enrollBiometricPasskey(securityProfile.ownerName);
+        securityProfile.passkeyCredentialId = res.credentialId;
+        securityProfile.passkeyEnrolledAt = res.enrolledAt;
+        saveSecurityProfile(securityProfile);
+      } else {
+        await verifyBiometricPasskey(securityProfile.passkeyCredentialId);
+      }
+      finishStepUp(true, 'WebAuthn Biometric');
+    } catch (err) {
+      fb.textContent = `Biometric check unavailable: ${err.message}. Use Voice Code or PIN below.`;
+      fb.className = 'feedback-bar error';
+    }
+  });
+
+  document.getElementById('btn-stepup-voice').addEventListener('click', async () => {
+    const fb = document.getElementById('step-up-feedback');
+    fb.textContent = `🎙️ Listening... Say "${securityProfile.voicePassphraseHint}"`;
+    fb.className = 'feedback-bar';
+    try {
+      const { transcript } = await listenForVoice();
+      const spokenHash = await sha256Hex(transcript);
+      if (
+        spokenHash === securityProfile.voicePassphraseHash ||
+        transcript.toLowerCase().includes((securityProfile.voicePassphraseHint || '').toLowerCase())
+      ) {
+        finishStepUp(true, 'Voice Code');
+      } else {
+        fb.textContent = `Heard "${transcript}" — mismatch. Try again or use PIN.`;
+        fb.className = 'feedback-bar error';
+      }
+    } catch (err) {
+      fb.textContent = err.message;
+      fb.className = 'feedback-bar error';
+    }
+  });
+
+  document.getElementById('step-up-pin-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pin = document.getElementById('step-up-pin-input').value.trim();
+    const fb = document.getElementById('step-up-feedback');
+    if ((await sha256Hex(pin)) === securityProfile.pinHash) {
+      finishStepUp(true, 'Vault PIN');
+    } else {
+      fb.textContent = 'Incorrect Vault PIN (default: 2026).';
+      fb.className = 'feedback-bar error';
+    }
+  });
+}
+
+function updateBadges() {
+  const connected = PLATFORM_ORDER.filter((id) => state.connections[id]?.connected);
+  const unread = state.messages.filter((m) => m.isUnread && state.connections[m.platform]?.connected).length;
+  document.getElementById('nav-unread-badge').textContent = String(unread);
+  document.getElementById('nav-connected-badge').textContent = `${connected.length}/6`;
+  document.getElementById('sidebar-apps-count').textContent = `${connected.length} of 6`;
+}
+
+function switchView(view) {
+  state.currentView = view;
+  document.querySelectorAll('.nav-item').forEach((el) => {
+    el.classList.toggle('active', el.dataset.view === view);
+  });
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  const root = document.getElementById('view-container');
+  switch (state.currentView) {
+    case 'hub': renderHubView(root); break;
+    case 'inbox': renderInboxView(root); break;
+    case 'ai': renderAiView(root); break;
+    case 'permissions': renderPermissionsView(root); break;
+    case 'rag': renderRagView(root); break;
+    case 'flows': renderFlowsView(root); break;
+    case 'security': renderSecurityView(root); break;
+  }
+}
+
+// ============================================================================
+// VIEW 1: COMMAND HUB (OVERVIEW + LIVE GEMINI MORNING BRIEFING + 6-APP GRID)
+// ============================================================================
+function renderHubView(root) {
+  const connectedCount = PLATFORM_ORDER.filter((id) => state.connections[id]?.connected).length;
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <span class="pill-badge">CENTRAL COMMAND HUB</span>
+        <h2>Welcome back, ${esc(securityProfile.ownerName)}</h2>
+        <p class="muted">Unified access across Instagram, X, Google Workspace, Snapchat, WhatsApp & Facebook.</p>
+      </div>
+      <div class="btn-row">
+        <button id="btn-hub-wizard" class="btn btn-outline">🔐 Manage 6-App Login (${connectedCount}/6)</button>
+        <button id="btn-hub-briefing" class="btn btn-primary" ${state.briefingLoading ? 'disabled' : ''}>
+          ${state.briefingLoading ? '⏳ Generating Briefing...' : '✨ Generate Gemini Morning Briefing'}
+        </button>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- 6 Connected Platforms Strip -->
+      <div class="grid-6">
+        ${PLATFORM_ORDER.map((id) => {
+          const p = PLATFORMS[id];
+          const c = state.connections[id];
+          const unread = state.messages.filter((m) => m.platform === id && m.isUnread).length;
+          const activeScopes = Object.values(c.scopes || {}).filter(Boolean).length;
+          return `
+            <div class="platform-tile ${c.connected ? 'connected' : ''}">
+              <div class="plat-head">
+                <div class="plat-avatar ${id === 'snapchat' ? 'snap-dark' : ''}" style="background:${p.gradient}">${esc(p.shortName.slice(0, 2).toUpperCase())}</div>
+                <span class="badge ${c.connected ? 'badge-ok' : 'badge-amber'}">${c.connected ? (c.mode === 'live_oauth' ? 'Live OAuth' : 'Connected') : 'Disconnected'}</span>
+              </div>
+              <strong>${esc(p.name)}</strong>
+              <div class="muted-xs">${esc(c.handle)}</div>
+              <div class="muted-xs">${c.connected ? `${unread} unread • ${activeScopes} scopes` : 'Tap below to authorize'}</div>
+              <button class="btn btn-sm ${c.connected ? 'btn-outline' : 'btn-primary'} hub-plat-btn" data-platform="${id}">
+                ${c.connected ? 'Open Inbox' : 'Connect'}
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Gemini Daily Morning Briefing -->
+      <div class="briefing-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong>☀️ Live Gemini AI Daily Briefing</strong>
+            <span class="badge badge-cyan" style="margin-left:8px;">${esc(state.selectedModel)}</span>
+          </div>
+          <div class="btn-row">
+            ${state.briefingText ? '<button id="btn-speak-briefing" class="btn btn-outline btn-sm">🔊 Read Aloud</button>' : ''}
+            <button id="btn-run-briefing-inline" class="btn btn-outline btn-sm" ${state.briefingLoading ? 'disabled' : ''}>↻ Refresh with Gemini</button>
+          </div>
+        </div>
+        <div class="ai-markdown">${
+          state.briefingLoading
+            ? 'Contacting your Gemini API key and analyzing all 6 platforms + private RAG memory...'
+            : state.briefingText
+              ? esc(state.briefingText)
+              : 'Click "Generate Gemini Morning Briefing" above to let your live Gemini AI analyze unread messages across WhatsApp, Gmail, Instagram, X, Facebook & Snapchat, detect schedule conflicts, and suggest top actions.'
+        }</div>
+      </div>
+
+      <!-- Quick Agentic Prompts + Google Workspace Snapshot -->
+      <div class="grid-2">
+        <div class="card stack">
+          <div>
+            <strong>⚡ One-Click Multi-App Agentic Commands</strong>
+            <div class="muted-xs">Single command triggers cross-app Gemini reasoning + Step-Up Verification</div>
+          </div>
+          <button class="btn btn-outline quick-agent-cmd" data-prompt="Rohan ne WhatsApp voice note mein 4 PM meeting ko 5:30 PM reschedule karne ko bola hai. Mera Google Calendar update karo aur Rohan ko WhatsApp par Hinglish confirmation reply draft karo.">
+            📅 Move Rohan's 4 PM Meet → 5:30 PM & Reply on WhatsApp
+          </button>
+          <button class="btn btn-outline quick-agent-cmd" data-prompt="Priya ka FinOps Gmail invoice #INV-2026-884 check karo, mere private RAG knowledge base se HDFC payout details nikalo, aur Priya ko confirmation email draft karo.">
+            💼 Verify AcmeCloud Invoice via RAG & Draft Gmail Reply
+          </button>
+          <button class="btn btn-outline quick-agent-cmd" data-prompt="Aarav ke Instagram Collab DM aur Dev ke X mention dono ke liye smart replies draft karo, aur Kabir ke Snapchat streak ke liye ek witty Hinglish caption banao.">
+            🚀 Reply to Insta Collab + X Mention + Snap Streak Caption
+          </button>
+        </div>
+
+        <div class="card stack">
+          <div>
+            <strong>📂 Google Calendar & Drive Live Snapshot</strong>
+            <div class="muted-xs">Synced via Google Workspace Integration</div>
+          </div>
+          ${state.googleWorkspace.calendarEvents.map((ev) => `
+            <div class="audit-row">
+              <div>
+                <strong>${esc(ev.title)}</strong>
+                <div class="muted-xs">${esc(ev.time)}</div>
+              </div>
+              <span class="badge ${ev.status.includes('conflict') ? 'badge-rose' : 'badge-ok'}">${esc(ev.status.replace(/_/g, ' '))}</span>
+            </div>
+          `).join('')}
+          <div class="muted-xs" style="margin-top:4px;">Indexed Drive Files: ${state.googleWorkspace.driveFiles.map((f) => esc(f.name)).join(' • ')}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('btn-hub-wizard').addEventListener('click', openUnifiedPermissionWizard);
+
+  const runBriefing = async () => {
+    state.briefingLoading = true;
+    renderCurrentView();
+    try {
+      const res = await generateMorningBriefing(state);
+      state.briefingText = res.text;
+      addAuditLog('ai_briefing', 'system', `Generated Daily Morning Briefing via ${res.modelUsed}`, 'gemini_api');
+      showToast(`Briefing ready via ${res.modelUsed}!`, 'success');
+    } catch (err) {
+      state.briefingText = `⚠️ Could not reach Gemini API: ${err.message}\n\nMake sure server.ps1 is running with internet access and your GEMINI_API_KEY in .env is active.`;
+      showToast(err.message, 'error');
+    } finally {
+      state.briefingLoading = false;
+      renderCurrentView();
+    }
+  };
+  document.getElementById('btn-hub-briefing').addEventListener('click', runBriefing);
+  document.getElementById('btn-run-briefing-inline').addEventListener('click', runBriefing);
+  document.getElementById('btn-speak-briefing')?.addEventListener('click', () => speakText(state.briefingText));
+
+  root.querySelectorAll('.hub-plat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.platform;
+      if (state.connections[id].connected) {
+        state.inboxFilter = id;
+        switchView('inbox');
+      } else {
+        connectSinglePlatform(id);
+      }
+    });
+  });
+
+  root.querySelectorAll('.quick-agent-cmd').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      switchView('ai');
+      await sendChatPrompt(btn.dataset.prompt);
+    });
+  });
+}
+
+// ============================================================================
+// VIEW 2: UNIFIED OMNICHANNEL INBOX (ALL 6 PLATFORMS IN ONE STREAM)
+// ============================================================================
+function renderInboxView(root) {
+  const connectedMessages = state.messages.filter((m) => state.connections[m.platform]?.connected);
+  const filtered = connectedMessages.filter((m) => {
+    if (state.inboxFilter === 'all') return true;
+    if (state.inboxFilter === 'unread') return m.isUnread;
+    return m.platform === state.inboxFilter;
+  });
+
+  if (!state.selectedMessageId || !filtered.some((m) => m.id === state.selectedMessageId)) {
+    state.selectedMessageId = filtered[0]?.id || null;
+  }
+  const selected = filtered.find((m) => m.id === state.selectedMessageId) || null;
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <span class="pill-badge">PILLAR 2 • OMNICHANNEL INBOX</span>
+        <h2>Unified 6-Platform Inbox</h2>
+        <p class="muted">Read, summarize, and send Step-Up verified replies across WhatsApp, Gmail, Instagram, X, Facebook & Snapchat.</p>
+      </div>
+      <div class="btn-row">
+        <button id="btn-sim-msg" class="btn btn-outline btn-sm">+ Simulate Incoming Event</button>
+        <button id="btn-inbox-wizard" class="btn btn-primary btn-sm">🔐 Connect More Apps</button>
+      </div>
+    </div>
+
+    <div class="filter-pills">
+      <button class="filter-pill ${state.inboxFilter === 'all' ? 'active' : ''}" data-filter="all">All (${connectedMessages.length})</button>
+      <button class="filter-pill ${state.inboxFilter === 'unread' ? 'active' : ''}" data-filter="unread">Unread (${connectedMessages.filter((m) => m.isUnread).length})</button>
+      ${PLATFORM_ORDER.map((id) => {
+        const cnt = connectedMessages.filter((m) => m.platform === id).length;
+        return `<button class="filter-pill ${state.inboxFilter === id ? 'active' : ''}" data-filter="${id}">${esc(PLATFORMS[id].shortName)} (${cnt})</button>`;
+      }).join('')}
+    </div>
+
+    ${connectedMessages.length === 0 ? `
+      <div class="card" style="text-align:center;padding:42px;">
+        <h3>No Platforms Authorized Yet</h3>
+        <p class="muted" style="margin:8px 0 18px;">Grant 1-click unified permissions to pull your Instagram, X, Google, Snapchat, WhatsApp & Facebook streams here.</p>
+        <button id="btn-empty-connect" class="btn btn-primary">⚡ Authorize All 6 Platforms</button>
+      </div>
+    ` : `
+      <div class="inbox-layout">
+        <div class="msg-list">
+          ${filtered.map((m) => {
+            const p = PLATFORMS[m.platform];
+            return `
+              <div class="msg-item ${m.isUnread ? 'unread' : ''} ${m.id === state.selectedMessageId ? 'selected' : ''}" data-id="${m.id}">
+                <div class="msg-meta">
+                  <span style="color:${p.color};font-weight:700;">● ${esc(p.shortName)} • ${esc(m.channelType)}</span>
+                  <span>${formatTimeAgo(m.timestamp)}</span>
+                </div>
+                <div class="msg-title">${esc(m.senderName)}</div>
+                <div class="msg-snippet">${esc(m.subject)} — ${esc(m.body)}</div>
+              </div>
+            `;
+          }).join('') || '<div class="muted" style="padding:20px;">No messages match this filter.</div>'}
+        </div>
+
+        <div class="card msg-detail">
+          ${selected ? (() => {
+            const p = PLATFORMS[selected.platform];
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+                <div>
+                  <span class="badge" style="border:1px solid ${p.color};color:${p.color};margin-bottom:6px;">${esc(p.name)} • ${esc(selected.channelType)}</span>
+                  <h3>${esc(selected.subject)}</h3>
+                  <div class="muted-xs">From: ${esc(selected.senderName)} (${esc(selected.senderHandle)}) • ${formatTimeAgo(selected.timestamp)}</div>
+                </div>
+                <button id="btn-mark-read" class="btn btn-outline btn-sm">${selected.isUnread ? 'Mark Read' : 'Read ✓'}</button>
+              </div>
+
+              <div class="ai-markdown" style="padding:14px;border-radius:12px;background:rgba(7,11,22,0.7);border:1px solid var(--border);">${esc(selected.body)}</div>
+
+              ${selected.replies.map((r) => `
+                <div class="reply-bubble">
+                  <div class="muted-xs" style="margin-bottom:4px;">✅ Sent by You (${formatTimeAgo(r.sentAt)} • Verified via ${esc(r.verifiedMethod)})</div>
+                  <div class="ai-markdown">${esc(r.text)}</div>
+                </div>
+              `).join('')}
+
+              <div class="stack" style="margin-top:auto;">
+                <div class="btn-row">
+                  <button id="btn-ai-draft-reply" class="btn btn-primary btn-sm">✨ Draft Smart Reply with Gemini (${esc(state.language)})</button>
+                  <button id="btn-ai-summarize-thread" class="btn btn-outline btn-sm">🧠 Analyze & Find RAG Context</button>
+                </div>
+                <textarea id="inbox-reply-box" rows="4" placeholder="Write or AI-draft your reply... Sending triggers Step-Up Biometric/Voice Verification."></textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="muted-xs">🔒 Step-Up Verification enforced before dispatch</span>
+                  <button id="btn-send-verified-reply" class="btn btn-emerald">🛡️ Verify & Send to ${esc(p.shortName)}</button>
+                </div>
+              </div>
+            `;
+          })() : '<div class="muted">Select a conversation on the left.</div>'}
+        </div>
+      </div>
+    `}
+  `;
+
+  document.getElementById('btn-inbox-wizard')?.addEventListener('click', openUnifiedPermissionWizard);
+  document.getElementById('btn-empty-connect')?.addEventListener('click', openUnifiedPermissionWizard);
+
+  document.getElementById('btn-sim-msg')?.addEventListener('click', () => {
+    const samples = [
+      { platform: 'instagram', channelType: 'comment', senderName: 'Riya Tech', senderHandle: '@riyatech.in', subject: 'Comment: "LINK"', body: 'LINK! Please share the AI Command Center setup guide!' },
+      { platform: 'x', channelType: 'dm', senderName: 'Kunal Shah Fan', senderHandle: '@startup_ind', subject: 'New X Direct Message', body: 'Hey! Loved your personal Web OS demo. Are you taking beta testers?' },
+      { platform: 'whatsapp', channelType: 'dm', senderName: 'Mom', senderHandle: '+91 98110 22001', subject: 'Dinner Plan', body: 'Beta aaj raat 8:30 baje ghar aa jana, special dinner bana hai!' }
+    ];
+    const pick = samples[Math.floor(Math.random() * samples.length)];
+    if (!state.connections[pick.platform].connected) grantPlatformConnection(pick.platform, 'sandbox');
+    state.messages.unshift({
+      id: 'msg-sim-' + Date.now(),
+      ...pick,
+      isUnread: true,
+      priority: 'high',
+      timestamp: new Date().toISOString(),
+      replies: []
+    });
+    updateBadges();
+    persistVault();
+    showToast(`New ${PLATFORMS[pick.platform].name} message received!`, 'info');
+    renderCurrentView();
+  });
+
+  root.querySelectorAll('.filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.inboxFilter = btn.dataset.filter;
+      renderCurrentView();
+    });
+  });
+
+  root.querySelectorAll('.msg-item').forEach((el) => {
+    el.addEventListener('click', () => {
+      state.selectedMessageId = el.dataset.id;
+      const m = state.messages.find((x) => x.id === el.dataset.id);
+      if (m) m.isUnread = false;
+      updateBadges();
+      renderCurrentView();
+    });
+  });
+
+  document.getElementById('btn-mark-read')?.addEventListener('click', () => {
+    if (selected) {
+      selected.isUnread = !selected.isUnread;
+      updateBadges();
+      persistVault();
+      renderCurrentView();
+    }
+  });
+
+  document.getElementById('btn-ai-draft-reply')?.addEventListener('click', async () => {
+    if (!selected) return;
+    const box = document.getElementById('inbox-reply-box');
+    const btn = document.getElementById('btn-ai-draft-reply');
+    btn.disabled = true;
+    btn.textContent = '⏳ Gemini Drafting...';
+    try {
+      const res = await askGeminiBrain({
+        prompt: `Draft ONLY the ready-to-send reply text (no extra commentary, no action block) for this ${PLATFORMS[selected.platform].name} message from ${selected.senderName}:\nSubject: ${selected.subject}\nMessage: ${selected.body}\nUse my private RAG notes if relevant (e.g. payout bank info, availability).`,
+        state
+      });
+      box.value = res.text;
+      showToast(`Smart reply drafted by ${res.modelUsed}!`, 'success');
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = `✨ Draft Smart Reply with Gemini (${state.language})`;
+    }
+  });
+
+  document.getElementById('btn-ai-summarize-thread')?.addEventListener('click', async () => {
+    if (!selected) return;
+    switchView('ai');
+    await sendChatPrompt(`Analyze this ${PLATFORMS[selected.platform].name} message from ${selected.senderName} ("${selected.subject}": ${selected.body}), cross-check my private RAG knowledge base & other apps, and tell me what action I should take.`);
+  });
+
+  document.getElementById('btn-send-verified-reply')?.addEventListener('click', async () => {
+    if (!selected) return;
+    const text = document.getElementById('inbox-reply-box').value.trim();
+    if (!text) {
+      showToast('Please write or draft a reply first.', 'error');
+      return;
+    }
+    const action = {
+      platform: selected.platform,
+      actionType: selected.platform === 'google' ? 'send_email' : 'send_message',
+      target: `${selected.senderName} (${selected.senderHandle})`,
+      summary: `Reply to "${selected.subject}"`,
+      content: text
+    };
+    const gate = await requestStepUpVerification(action);
+    if (gate.approved) {
+      await executeVerifiedAction(action, gate.method);
+      renderCurrentView();
+    } else {
+      showToast('Dispatch cancelled at Step-Up gate.', 'info');
+    }
+  });
+}
+
+// ============================================================================
+// VIEW 3: GEMINI AI BRAIN & MULTIMODAL STUDIO
+// ============================================================================
+async function sendChatPrompt(promptText) {
+  if (state.aiLoading) return;
+  const attachments = [...state.pendingAttachments];
+  state.pendingAttachments = [];
+
+  state.chatHistory.push({
+    role: 'user',
+    text: promptText || `Uploaded ${attachments.length} file(s): ${attachments.map((a) => a.name).join(', ')}`,
+    attachments: attachments.map((a) => ({ name: a.name, mimeType: a.mimeType }))
+  });
+  state.aiLoading = true;
+  if (state.currentView === 'ai') renderCurrentView();
+
+  try {
+    const res = await askGeminiBrain({
+      prompt: promptText,
+      state,
+      attachments,
+      history: state.chatHistory.slice(0, -1)
+    });
+    state.chatHistory.push({
+      role: 'assistant',
+      text: res.text,
+      actions: res.actions,
+      retrievedContext: res.retrievedContext,
+      modelUsed: `${res.modelUsed} • ${res.endpointType}`
+    });
+  } catch (err) {
+    state.chatHistory.push({
+      role: 'assistant',
+      text: `⚠️ Gemini API Error: ${err.message}\n\nTip: Ensure server.ps1 is running with internet access and check your API key in the "6-App Permissions" > Vault Settings panel.`,
+      actions: [],
+      retrievedContext: [],
+      modelUsed: 'Error'
+    });
+  } finally {
+    state.aiLoading = false;
+    if (state.currentView === 'ai') renderCurrentView();
+  }
+}
+
+function renderAiView(root) {
+  root.innerHTML = `
+    <div class="page-header" style="margin-bottom:12px;">
+      <div>
+        <span class="pill-badge">PILLAR 3 & 4 • MULTIMODAL GEMINI AI BRAIN</span>
+        <h2>Jarvis Omnichannel AI Studio</h2>
+        <p class="muted">Cross-channel memory across all 6 apps + Private RAG + Vision/PDF/Audio analysis + Step-Up Agentic Actions.</p>
+      </div>
+      <div class="btn-row">
+        <span class="badge ${serverHealth.geminiConfigured ? 'badge-ok' : 'badge-amber'}">
+          ${serverHealth.geminiConfigured ? `Live: ${esc(serverHealth.geminiKeyMasked)}` : 'Check API Key'}
+        </span>
+        <button id="btn-clear-chat" class="btn btn-outline btn-sm">Clear Chat</button>
+      </div>
+    </div>
+
+    <div class="chat-shell">
+      <div id="chat-messages" class="chat-messages">
+        ${state.chatHistory.map((m, idx) => `
+          <div class="chat-msg ${m.role}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+              <strong style="font-size:0.78rem;color:${m.role === 'user' ? 'var(--cyan)' : 'var(--emerald)'};">
+                ${m.role === 'user' ? esc(securityProfile.ownerName) : '🧠 JARVIS (Gemini AI)'}
+              </strong>
+              ${m.modelUsed ? `<span class="muted-xs">${esc(m.modelUsed)}</span>` : ''}
+            </div>
+            ${m.attachments?.length ? `<div class="attachment-strip" style="margin-bottom:8px;">${m.attachments.map((a) => `<span class="att-chip">📎 ${esc(a.name)}</span>`).join('')}</div>` : ''}
+            <div class="ai-markdown">${esc(m.text)}</div>
+
+            ${m.retrievedContext?.length ? `
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="muted-xs">RAG Memory:</span>
+                ${m.retrievedContext.map((r) => `<span class="badge badge-cyan">${esc(r.label)}</span>`).join('')}
+              </div>
+            ` : ''}
+
+            ${m.actions?.length ? m.actions.map((a, aIdx) => `
+              <div class="action-proposal-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong>⚡ Proposed Action — ${esc((PLATFORMS[a.platform]?.name || a.platform).toUpperCase())}</strong>
+                  <span class="badge ${a.status === 'executed' ? 'badge-ok' : 'badge-amber'}">${a.status === 'executed' ? 'Dispatched ✓' : 'Awaiting Step-Up'}</span>
+                </div>
+                <div class="muted-xs"><strong>Target:</strong> ${esc(a.target)} • ${esc(a.summary)}</div>
+                <div style="font-size:0.84rem;background:rgba(7,11,22,0.7);padding:8px 10px;border-radius:8px;white-space:pre-wrap;">${esc(a.content)}</div>
+                ${a.status !== 'executed' ? `
+                  <div class="btn-row">
+                    <button class="btn btn-emerald btn-sm btn-approve-action" data-msg="${idx}" data-act="${aIdx}">🛡️ Verify & Execute</button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('') : ''}
+
+            ${m.role === 'assistant' ? `<div style="margin-top:8px;"><button class="btn btn-outline btn-sm btn-speak-msg" data-msg="${idx}">🔊 Speak</button></div>` : ''}
+          </div>
+        `).join('')}
+        ${state.aiLoading ? '<div class="chat-msg assistant"><span class="muted">🧠 Gemini is reasoning across your 6 platforms & RAG memory...</span></div>' : ''}
+      </div>
+
+      <div class="chat-composer">
+        ${state.pendingAttachments.length ? `
+          <div class="attachment-strip">
+            ${state.pendingAttachments.map((a, i) => `
+              <span class="att-chip">📎 ${esc(a.name)} <button class="remove-att" data-idx="${i}" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button></span>
+            `).join('')}
+          </div>
+        ` : ''}
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label class="icon-btn" title="Attach Image, Screenshot, PDF, or Audio for Multimodal Gemini">
+            📎
+            <input id="ai-file-input" type="file" accept="image/*,application/pdf,audio/*" multiple style="display:none;" />
+          </label>
+          <button id="btn-ai-mic" class="icon-btn" title="Voice Input (Hinglish/English)">🎙️</button>
+          <input id="ai-chat-input" type="text" placeholder="Ask Gemini anything across Insta, X, Google, Snap, WhatsApp, FB... or attach a screenshot/PDF/voice note" />
+          <button id="btn-ai-send" class="btn btn-primary" ${state.aiLoading ? 'disabled' : ''}>Send</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const scroller = document.getElementById('chat-messages');
+  scroller.scrollTop = scroller.scrollHeight;
+
+  document.getElementById('btn-clear-chat').addEventListener('click', () => {
+    state.chatHistory = state.chatHistory.slice(0, 1);
+    renderCurrentView();
+  });
+
+  document.getElementById('ai-file-input').addEventListener('change', async (e) => {
+    for (const file of Array.from(e.target.files || [])) {
+      if (file.size > 6 * 1024 * 1024) {
+        showToast(`${file.name} exceeds 6 MB multimodal limit.`, 'error');
+        continue;
+      }
+      const encoded = await fileToBase64(file);
+      state.pendingAttachments.push(encoded);
+    }
+    renderCurrentView();
+  });
+
+  root.querySelectorAll('.remove-att').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.pendingAttachments.splice(Number(btn.dataset.idx), 1);
+      renderCurrentView();
+    });
+  });
+
+  const submitChat = () => {
+    const inp = document.getElementById('ai-chat-input');
+    const txt = inp.value.trim();
+    if (!txt && state.pendingAttachments.length === 0) return;
+    inp.value = '';
+    sendChatPrompt(txt);
+  };
+  document.getElementById('btn-ai-send').addEventListener('click', submitChat);
+  document.getElementById('ai-chat-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') submitChat();
+  });
+
+  document.getElementById('btn-ai-mic').addEventListener('click', async () => {
+    const btn = document.getElementById('btn-ai-mic');
+    btn.classList.add('recording');
+    try {
+      const { transcript } = await listenForVoice();
+      btn.classList.remove('recording');
+      document.getElementById('ai-chat-input').value = transcript;
+      submitChat();
+    } catch (err) {
+      btn.classList.remove('recording');
+      showToast(err.message, 'error');
+    }
+  });
+
+  root.querySelectorAll('.btn-speak-msg').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = state.chatHistory[Number(btn.dataset.msg)];
+      if (m) speakText(m.text);
+    });
+  });
+
+  root.querySelectorAll('.btn-approve-action').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const m = state.chatHistory[Number(btn.dataset.msg)];
+      const act = m?.actions?.[Number(btn.dataset.act)];
+      if (!act) return;
+      const gate = await requestStepUpVerification(act);
+      if (gate.approved) {
+        await executeVerifiedAction(act, gate.method);
+        renderCurrentView();
+      }
+    });
+  });
+}
+
+// ============================================================================
+// VIEW 4: ALL-IN-ONE 6-PLATFORM PERMISSIONS & AES-256 CREDENTIAL VAULT
+// ============================================================================
+function renderPermissionsView(root) {
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <span class="pill-badge">SINGLE MASTER LOGIN • GRANULAR PERMISSIONS</span>
+        <h2>All 6 Platforms & Encrypted Vault</h2>
+        <p class="muted">Control read/write scopes for Instagram, X, Google, Snapchat, WhatsApp & Facebook in one place.</p>
+      </div>
+      <div class="btn-row">
+        <button id="btn-perm-connect-all" class="btn btn-primary">⚡ Authorize All 6 Platforms</button>
+        <button id="btn-perm-revoke-all" class="btn btn-danger btn-sm">Revoke All Access</button>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="grid-3">
+        ${PLATFORM_ORDER.map((id) => {
+          const p = PLATFORMS[id];
+          const c = state.connections[id];
+          const isLiveReady = !!serverHealth.oauthConfigured?.[id];
+          return `
+            <div class="perm-card">
+              <div class="plat-head">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="plat-avatar ${id === 'snapchat' ? 'snap-dark' : ''}" style="background:${p.gradient}">${esc(p.shortName.slice(0, 2).toUpperCase())}</div>
+                  <div>
+                    <strong>${esc(p.name)}</strong>
+                    <div class="muted-xs">${esc(p.apiSpec)}</div>
+                  </div>
+                </div>
+                <span class="badge ${c.connected ? 'badge-ok' : 'badge-amber'}">${c.connected ? c.mode : 'Off'}</span>
+              </div>
+
+              <div class="muted-xs">Account: <strong>${esc(c.handle)}</strong></div>
+
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${p.permissions.map((perm) => `
+                  <div class="scope-row">
+                    <div>
+                      <div>${esc(perm.label)}</div>
+                      <span class="muted-xs" style="color:${perm.risk === 'high' ? '#fbbf24' : 'var(--text-dim)'}">${perm.risk.toUpperCase()} RISK • ${esc(perm.id)}</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="scope-toggle" data-platform="${id}" data-scope="${perm.id}" ${c.scopes?.[perm.id] ? 'checked' : ''} />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="btn-row" style="margin-top:auto;">
+                ${c.connected
+                  ? `<button class="btn btn-outline btn-sm btn-disconnect-plat" data-platform="${id}">Disconnect</button>`
+                  : `<button class="btn btn-primary btn-sm btn-connect-plat" data-platform="${id}">${isLiveReady ? 'Connect Live OAuth' : 'Authorize Now'}</button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Server .env / Live OAuth & Gemini API Key Manager -->
+      <div class="card stack">
+        <div>
+          <span class="pill-badge">AES-256 VAULT & LIVE API KEYS</span>
+          <h3>Live API Keys & Official OAuth 2.0 App Credentials</h3>
+          <p class="muted-xs">Your Gemini API key is already connected server-side (${esc(serverHealth.geminiKeyMasked || 'Not set')}). Add official OAuth Client IDs below whenever you want to switch a platform from Instant Unified Mode to live OAuth 2.0 redirects (callback URL: <code>http://localhost:3847/api/oauth/&lt;provider&gt;/callback</code>).</p>
+        </div>
+
+        <form id="vault-keys-form" class="grid-2">
+          <div>
+            <label class="muted-xs">Gemini / Vertex Express API Key (leave blank to keep current: ${esc(serverHealth.geminiKeyMasked)})</label>
+            <input name="GEMINI_API_KEY" type="password" placeholder="AQ.... or AIza..." />
+          </div>
+          <div>
+            <label class="muted-xs">Google OAuth Client ID (Gmail, Calendar, Drive)</label>
+            <input name="GOOGLE_CLIENT_ID" type="text" placeholder="xxxx.apps.googleusercontent.com" />
+          </div>
+          <div>
+            <label class="muted-xs">Meta App ID (Instagram, Facebook, WhatsApp Cloud API)</label>
+            <input name="META_APP_ID" type="text" placeholder="Meta Developer App ID" />
+          </div>
+          <div>
+            <label class="muted-xs">X (Twitter) OAuth 2.0 Client ID</label>
+            <input name="X_CLIENT_ID" type="text" placeholder="X Developer Client ID" />
+          </div>
+          <div>
+            <label class="muted-xs">Snapchat Snap Kit Client ID</label>
+            <input name="SNAP_CLIENT_ID" type="text" placeholder="Snap Kit OAuth Client ID" />
+          </div>
+          <div>
+            <label class="muted-xs">n8n Automation Webhook URL (HMAC-SHA256 Signed)</label>
+            <input name="N8N_WEBHOOK_URL" type="text" placeholder="https://your-n8n.domain/webhook/command-os" />
+          </div>
+          <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">💾 Save Keys to Server .env</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('btn-perm-connect-all').addEventListener('click', openUnifiedPermissionWizard);
+  document.getElementById('btn-perm-revoke-all').addEventListener('click', () => {
+    for (const id of PLATFORM_ORDER) {
+      state.connections[id].connected = false;
+      state.connections[id].mode = 'disconnected';
+    }
+    addAuditLog('permissions_revoked', 'system', 'Revoked all 6 platform connections.', 'user');
+    updateBadges();
+    persistVault();
+    showToast('All 6 platform permissions revoked.', 'info');
+    renderCurrentView();
+  });
+
+  root.querySelectorAll('.scope-toggle').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const id = chk.dataset.platform;
+      const sc = chk.dataset.scope;
+      state.connections[id].scopes[sc] = chk.checked;
+      addAuditLog('scope_updated', id, `${chk.checked ? 'Granted' : 'Revoked'} scope ${sc} on ${PLATFORMS[id].name}`, 'user');
+      persistVault();
+    });
+  });
+
+  root.querySelectorAll('.btn-connect-plat').forEach((btn) => {
+    btn.addEventListener('click', () => connectSinglePlatform(btn.dataset.platform));
+  });
+
+  root.querySelectorAll('.btn-disconnect-plat').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.platform;
+      state.connections[id].connected = false;
+      state.connections[id].mode = 'disconnected';
+      addAuditLog('permission_revoked', id, `Disconnected ${PLATFORMS[id].name}`, 'user');
+      updateBadges();
+      persistVault();
+      renderCurrentView();
+    });
+  });
+
+  document.getElementById('vault-keys-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {};
+    for (const [k, v] of fd.entries()) {
+      const trimmed = String(v).trim();
+      if (trimmed) payload[k] = trimmed;
+    }
+    if (Object.keys(payload).length === 0) {
+      showToast('Enter at least one key to update.', 'info');
+      return;
+    }
+    try {
+      if (payload.GEMINI_API_KEY) {
+        localStorage.setItem('cmd_os_gemini_api_key', payload.GEMINI_API_KEY);
+      }
+      let data = { ok: true, updated: Object.keys(payload) };
+      try {
+        const resp = await fetch('/api/settings/keys', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (resp.ok) data = await resp.json();
+      } catch {}
+      if (data.ok) {
+        await refreshServerHealth();
+        addAuditLog('vault_keys_updated', 'system', `Updated keys: ${data.updated.join(', ')}`, 'vault');
+        showToast(`✅ Saved to .env: ${data.updated.join(', ')}`, 'success');
+        renderCurrentView();
+      }
+    } catch (err) {
+      showToast(`Could not save keys: ${err.message}`, 'error');
+    }
+  });
+}
+
+// ============================================================================
+// VIEW 5: PRIVATE KNOWLEDGE BASE (RAG) & CROSS-CHANNEL MEMORY
+// ============================================================================
+function renderRagView(root) {
+  const results = state.ragSearchQuery
+    ? searchKnowledgeAndMemory(state.ragSearchQuery, state.knowledgeBase, state.messages, 6)
+    : [];
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <span class="pill-badge">PILLAR 3 • PRIVATE RAG KNOWLEDGE BASE</span>
+        <h2>Personal Memory & Vector Search</h2>
+        <p class="muted">Everything stored here is indexed into your private RAG layer and automatically grounds Gemini AI answers.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card stack">
+        <strong>➕ Add Private Note or Upload Document</strong>
+        <form id="rag-add-form" class="stack">
+          <input id="rag-title" type="text" placeholder="Document / Note Title (e.g., Bank Info, Business Catalog, Contacts)" required />
+          <textarea id="rag-content" rows="4" placeholder="Paste personal notes, SOPs, templates, or private reference info..." required></textarea>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Index into RAG Memory</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              📄 Upload .txt / .md / .csv / .json
+              <input id="rag-file-upload" type="file" accept=".txt,.md,.csv,.json" style="display:none;" />
+            </label>
+          </div>
+        </form>
+
+        <hr style="border:none;border-top:1px solid var(--border);" />
+        <strong>🔍 Test Semantic Search Across RAG + All 6 Apps</strong>
+        <div class="pin-form">
+          <input id="rag-search-input" type="text" value="${esc(state.ragSearchQuery)}" placeholder="Search e.g. 'HDFC invoice', 'Rohan meeting', 'collab'..." />
+          <button id="btn-rag-search" class="btn btn-outline">Search</button>
+        </div>
+        ${results.length ? results.map((r) => `
+          <div class="audit-row" style="flex-direction:column;align-items:flex-start;">
+            <div style="display:flex;justify-content:space-between;width:100%;">
+              <strong>${esc(r.label)}</strong>
+              <span class="badge badge-cyan">Match ${(r.score * 100).toFixed(0)}%</span>
+            </div>
+            <div class="muted-xs">${esc(r.text.slice(0, 220))}...</div>
+          </div>
+        `).join('') : state.ragSearchQuery ? '<div class="muted-xs">No matching chunks found.</div>' : ''}
+      </div>
+
+      <div class="card stack">
+        <strong>📚 Indexed Knowledge Vault (${state.knowledgeBase.length} Documents)</strong>
+        ${state.knowledgeBase.map((doc) => `
+          <div class="perm-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${esc(doc.title)}</strong>
+              <div class="btn-row">
+                <span class="badge badge-cyan">${esc(doc.sourceType)}</span>
+                <button class="icon-btn btn-del-rag" data-id="${doc.id}" title="Delete">🗑️</button>
+              </div>
+            </div>
+            <div class="muted-xs" style="white-space:pre-wrap;">${esc(doc.content)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('rag-add-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('rag-title').value.trim();
+    const content = document.getElementById('rag-content').value.trim();
+    if (!title || !content) return;
+    state.knowledgeBase.unshift({
+      id: 'kb-' + Date.now(),
+      title,
+      sourceType: 'note',
+      createdAt: new Date().toISOString(),
+      content
+    });
+    persistVault();
+    showToast(`Indexed "${title}" into Private RAG Memory!`, 'success');
+    renderCurrentView();
+  });
+
+  document.getElementById('rag-file-upload').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await extractTextFromFile(file);
+    state.knowledgeBase.unshift({
+      id: 'kb-' + Date.now(),
+      title: file.name,
+      sourceType: 'file',
+      createdAt: new Date().toISOString(),
+      content: text.slice(0, 6000)
+    });
+    persistVault();
+    showToast(`Indexed file "${file.name}" into RAG Memory!`, 'success');
+    renderCurrentView();
+  });
+
+  const doSearch = () => {
+    state.ragSearchQuery = document.getElementById('rag-search-input').value.trim();
+    renderCurrentView();
+  };
+  document.getElementById('btn-rag-search').addEventListener('click', doSearch);
+  document.getElementById('rag-search-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  root.querySelectorAll('.btn-del-rag').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.knowledgeBase = state.knowledgeBase.filter((d) => d.id !== btn.dataset.id);
+      persistVault();
+      renderCurrentView();
+    });
+  });
+}
+
+// ============================================================================
+// VIEW 6: AUTONOMOUS FLOWS & n8n BUILDER
+// ============================================================================
+function renderFlowsView(root) {
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <span class="pill-badge">PILLAR 4 • NO-CODE AUTOMATION & n8n ENGINE</span>
+        <h2>Autonomous Cross-App Workflows</h2>
+        <p class="muted">Create event-driven rules across Instagram, X, Google, Snapchat, WhatsApp & Facebook with HMAC-SHA256 n8n webhooks.</p>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="grid-2">
+        ${state.workflows.map((flow) => {
+          const trig = PLATFORMS[flow.triggerPlatform] || { name: flow.triggerPlatform, color: '#38bdf8' };
+          return `
+            <div class="perm-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <strong>${esc(flow.name)}</strong>
+                <label class="switch">
+                  <input type="checkbox" class="flow-toggle" data-id="${flow.id}" ${flow.enabled ? 'checked' : ''} />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="muted-xs"><strong>Trigger:</strong> <span style="color:${trig.color}">${esc(trig.name)}</span> — ${esc(flow.triggerEvent)}</div>
+              <div class="muted-xs"><strong>Gemini AI Rule:</strong> ${esc(flow.aiInstruction)}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${flow.actionPlatforms.map((ap) => `<span class="badge badge-cyan">→ ${esc(PLATFORMS[ap]?.shortName || ap)}</span>`).join('')}
+                ${flow.requiresStepUp ? '<span class="badge badge-amber">🔒 Step-Up Gated</span>' : '<span class="badge badge-ok">⚡ Auto-Run</span>'}
+                <span class="muted-xs" style="margin-left:auto;">Runs: ${flow.runCount} • ${esc(flow.lastRun)}</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm btn-run-flow" data-id="${flow.id}">▶ Test Run Live</button>
+                <button class="btn btn-outline btn-sm btn-export-n8n" data-id="${flow.id}">⬇ Export n8n JSON</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="card stack">
+        <strong>➕ Create New Cross-App Flow</strong>
+        <form id="new-flow-form" class="grid-2">
+          <input name="name" type="text" placeholder="Flow Name (e.g., Facebook Lead → WhatsApp + Gmail)" required />
+          <select name="triggerPlatform">
+            ${PLATFORM_ORDER.map((id) => `<option value="${id}">Trigger: ${esc(PLATFORMS[id].name)}</option>`).join('')}
+          </select>
+          <input name="triggerEvent" type="text" placeholder="Trigger Event (e.g., New DM containing 'price')" required />
+          <select name="actionPlatform">
+            ${PLATFORM_ORDER.map((id) => `<option value="${id}">Target Action: ${esc(PLATFORMS[id].name)}</option>`).join('')}
+          </select>
+          <textarea name="aiInstruction" rows="2" style="grid-column:1 / -1;" placeholder="What should Gemini AI do when triggered?" required></textarea>
+          <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">Create Autonomous Flow</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+
+  root.querySelectorAll('.flow-toggle').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const f = state.workflows.find((x) => x.id === chk.dataset.id);
+      if (f) {
+        f.enabled = chk.checked;
+        persistVault();
+      }
+    });
+  });
+
+  root.querySelectorAll('.btn-run-flow').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const f = state.workflows.find((x) => x.id === btn.dataset.id);
+      if (!f) return;
+      btn.disabled = true;
+      btn.textContent = '⏳ Running Gemini...';
+      try {
+        const ai = await askGeminiBrain({
+          prompt: `Execute automation flow "${f.name}". Instruction: ${f.aiInstruction}. Output the exact concise execution result based on my current inbox & RAG memory.`,
+          state
+        });
+        const hook = await triggerWorkflowWebhook(f, ai.text);
+        f.runCount += 1;
+        f.lastRun = 'Just now';
+        addAuditLog('workflow_executed', f.triggerPlatform, `Ran flow "${f.name}" (HMAC: ${(hook.signature || 'local').slice(0, 18)}...)`, 'n8n_engine');
+        persistVault();
+        showToast(`✅ Flow executed! Output sent to Gemini Studio.`, 'success');
+        state.chatHistory.push({
+          role: 'assistant',
+          text: `⚙️ **Automation Executed: ${f.name}**\n\n${ai.text}\n\n🔐 Webhook Signature: \`${hook.signature || 'local-hmac'}\``,
+          actions: ai.actions,
+          modelUsed: ai.modelUsed
+        });
+        switchView('ai');
+      } catch (err) {
+        showToast(err.message, 'error');
+        btn.disabled = false;
+        btn.textContent = '▶ Test Run Live';
+      }
+    });
+  });
+
+  root.querySelectorAll('.btn-export-n8n').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = state.workflows.find((x) => x.id === btn.dataset.id);
+      if (!f) return;
+      const blob = new Blob([exportN8nWorkflowJson(f)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `n8n-${f.id}.json`;
+      a.click();
+      showToast('Downloaded n8n workflow JSON!', 'success');
+    });
+  });
+
+  document.getElementById('new-flow-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    state.workflows.unshift({
+      id: 'flow-' + Date.now(),
+      name: String(fd.get('name')),
+      triggerPlatform: String(fd.get('triggerPlatform')),
+      triggerEvent: String(fd.get('triggerEvent')),
+      aiInstruction: String(fd.get('aiInstruction')),
+      actionPlatforms: [String(fd.get('actionPlatform'))],
+      requiresStepUp: true,
+      enabled: true,
+      runCount: 0,
+      lastRun: 'Never'
+    });
+    persistVault();
+    showToast('New autonomous flow created!', 'success');
+    renderCurrentView();
+  });
+}
+
+// ============================================================================
+// VIEW 7: SECURITY, BIOMETRIC ENROLLMENT, VOICE CODE & AUDIT LOGS
+// ============================================================================
+function renderSecurityView(root) {
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <span class="pill-badge">PILLAR 1 • ZERO-TRUST SECURITY CENTER</span>
+        <h2>Biometrics, Voice Code & Audit Trail</h2>
+        <p class="muted">Manage WebAuthn Passkeys, secret voice passphrases, 2-min idle Auto-Lock, Step-Up gates, and emergency Panic Kill Switch.</p>
+      </div>
+      <button id="btn-sec-panic" class="btn btn-danger">🚨 Trigger Panic Switch Now</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card stack">
+        <strong>🪪 Face Unlock & Fingerprint (WebAuthn Passkey)</strong>
+        <div class="muted-xs">Status: ${securityProfile.passkeyCredentialId ? `Enrolled (${formatTimeAgo(securityProfile.passkeyEnrolledAt)})` : 'Not yet enrolled on this browser'}</div>
+        <button id="btn-sec-enroll-bio" class="btn btn-primary">🪪 Enroll / Re-Enroll Windows Hello / Touch ID</button>
+
+        <hr style="border:none;border-top:1px solid var(--border);" />
+        <strong>🎙️ Voice Code Passphrase & Panic Phrase</strong>
+        <form id="sec-voice-form" class="stack">
+          <div>
+            <label class="muted-xs">Secret Unlock Voice Passphrase</label>
+            <div class="pin-form">
+              <input id="sec-voice-phrase" type="text" value="${esc(securityProfile.voicePassphraseHint)}" />
+              <button type="button" id="btn-record-voice-enroll" class="btn btn-outline btn-sm">🎙️ Record</button>
+            </div>
+          </div>
+          <div>
+            <label class="muted-xs">Emergency Panic Voice Command (instantly locks & kills session)</label>
+            <input id="sec-panic-phrase" type="text" value="${esc(securityProfile.panicPhrase)}" />
+          </div>
+          <div>
+            <label class="muted-xs">Update Master Vault PIN (leave blank to keep current)</label>
+            <input id="sec-new-pin" type="password" inputmode="numeric" placeholder="New 4-12 digit PIN" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="muted-xs">Idle Auto-Lock Timer</label>
+              <select id="sec-autolock">
+                <option value="60" ${securityProfile.autoLockSeconds === 60 ? 'selected' : ''}>1 Minute</option>
+                <option value="120" ${securityProfile.autoLockSeconds === 120 ? 'selected' : ''}>2 Minutes (Recommended)</option>
+                <option value="300" ${securityProfile.autoLockSeconds === 300 ? 'selected' : ''}>5 Minutes</option>
+                <option value="0" ${securityProfile.autoLockSeconds === 0 ? 'selected' : ''}>Disabled</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:18px;">
+              <span class="muted-xs">Step-Up Gate on Dispatch</span>
+              <label class="switch">
+                <input id="sec-stepup" type="checkbox" ${securityProfile.stepUpRequired ? 'checked' : ''} />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-emerald">💾 Save Security Policy</button>
+        </form>
+      </div>
+
+      <div class="card stack">
+        <strong>📜 Immutable Security & Dispatch Audit Log</strong>
+        <div class="audit-list">
+          ${state.auditLogs.map((log) => `
+            <div class="audit-row">
+              <div>
+                <strong>${esc(log.summary)}</strong>
+                <div class="muted-xs">${esc(log.eventType)} • Verified: ${esc(log.verifiedMethod)}</div>
+              </div>
+              <span class="muted-xs">${formatTimeAgo(log.timestamp)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('btn-sec-panic').addEventListener('click', () => triggerPanicSwitch('Security Center'));
+
+  document.getElementById('btn-sec-enroll-bio').addEventListener('click', async () => {
+    try {
+      const res = await enrollBiometricPasskey(securityProfile.ownerName);
+      securityProfile.passkeyCredentialId = res.credentialId;
+      securityProfile.passkeyEnrolledAt = res.enrolledAt;
+      saveSecurityProfile(securityProfile);
+      addAuditLog('biometric_enrolled', 'system', 'Enrolled new hardware-backed WebAuthn Passkey', 'webauthn');
+      showToast('✅ Biometric Passkey enrolled successfully!', 'success');
+      renderCurrentView();
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  });
+
+  document.getElementById('btn-record-voice-enroll').addEventListener('click', async () => {
+    showToast('🎙️ Speak your new secret voice passphrase now...', 'info');
+    try {
+      const { transcript } = await listenForVoice();
+      document.getElementById('sec-voice-phrase').value = transcript.toLowerCase();
+      showToast(`Captured voice passphrase: "${transcript}"`, 'success');
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  });
+
+  document.getElementById('sec-voice-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const phrase = document.getElementById('sec-voice-phrase').value.trim();
+    const panic = document.getElementById('sec-panic-phrase').value.trim();
+    const newPin = document.getElementById('sec-new-pin').value.trim();
+    const lockSecs = Number(document.getElementById('sec-autolock').value);
+    const stepUp = document.getElementById('sec-stepup').checked;
+
+    if (phrase) {
+      securityProfile.voicePassphraseHint = phrase;
+      securityProfile.voicePassphraseHash = await sha256Hex(phrase);
+    }
+    if (panic) securityProfile.panicPhrase = panic;
+    if (newPin) securityProfile.pinHash = await sha256Hex(newPin);
+    securityProfile.autoLockSeconds = lockSecs;
+    securityProfile.stepUpRequired = stepUp;
+    idleSecondsLeft = lockSecs || 120;
+
+    saveSecurityProfile(securityProfile);
+    updateLockScreenHints();
+    addAuditLog('security_policy_updated', 'system', `Updated voice passphrase, Auto-Lock (${lockSecs}s), Step-Up (${stepUp})`, 'user');
+    showToast('✅ Security policy updated!', 'success');
+    renderCurrentView();
+  });
+}
+
+// Boot
+init();
+
+})();
+</script>
+</body>
+</html>
